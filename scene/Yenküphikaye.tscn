@@ -1,51 +1,46 @@
-[gd_scene load_steps=63 format=3 uid="uid://cx6gn86r3r10h"]
+[gd_scene load_steps=62 format=3 uid="uid://cx6gn86r3r10h"]
 
 [ext_resource type="Script" uid="uid://bhkevcuvty4ay" path="res://src/mainscene/main.gd" id="1_kflxq"]
 [ext_resource type="PackedScene" uid="uid://bn6bqmhm3c7g5" path="res://scene/Birleşik.tscn" id="2_wwwsa"]
-[ext_resource type="Texture2D" uid="uid://po0wepovvy7k" path="res://assets/Skin/Tugla.png" id="4_45aoq"]
-[ext_resource type="Texture2D" uid="uid://cnisjqynque0v" path="res://assets/Skin/Kapı.png" id="6_w7vup"]
+[ext_resource type="Texture2D" uid="uid://po0wepovvy7k" path="res://assets/Görünüm/Tugla.png" id="4_45aoq"]
+[ext_resource type="FontFile" uid="uid://dtsieumbj1l6t" path="res://assets/YerPixel.otf" id="4_fn42i"]
+[ext_resource type="Texture2D" uid="uid://cnisjqynque0v" path="res://assets/Görünüm/Kapı.png" id="6_w7vup"]
 [ext_resource type="Script" uid="uid://d2nj7yxsmcxoj" path="res://src/mainscene/gizliyerküp.gd" id="9_wwwsa"]
-[ext_resource type="Texture2D" uid="uid://bfw8wblcumjm3" path="res://assets/Skin/KardeşYüz.png" id="12_kflxq"]
-[ext_resource type="Texture2D" uid="uid://bhsaqsl0nth33" path="res://assets/Skin/Kutu.png" id="16_a5ri5"]
+[ext_resource type="Texture2D" uid="uid://bfw8wblcumjm3" path="res://assets/Görünüm/KardeşYüz.png" id="12_kflxq"]
+[ext_resource type="Texture2D" uid="uid://bhsaqsl0nth33" path="res://assets/Görünüm/Kutu.png" id="16_a5ri5"]
 [ext_resource type="AudioStream" uid="uid://c1kw6dp8epghm" path="res://assets/Müzik/bang_01.ogg" id="19_wwwsa"]
-[ext_resource type="Texture2D" uid="uid://jr38i4cgayeh" path="res://assets/Dügme/Renk.png" id="22_kse5y"]
-[ext_resource type="Texture2D" uid="uid://lrvu5lhqtrip" path="res://assets/Skin/GizliYerküpYüz.png" id="30_bjmox"]
+[ext_resource type="Texture2D" uid="uid://jr38i4cgayeh" path="res://assets/Düğme/Renk.png" id="22_kse5y"]
+[ext_resource type="Texture2D" uid="uid://lrvu5lhqtrip" path="res://assets/Görünüm/GizliYerküpYüz.png" id="30_bjmox"]
 [ext_resource type="Script" uid="uid://cy44eks5dodxm" path="res://src/mainscene/yenküp.gd" id="32_d23kq"]
 [ext_resource type="Script" uid="uid://ce0hemdjfnat" path="res://src/mainscene/pide.gd" id="33_abthc"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="34_bjmox"]
 [ext_resource type="Texture2D" uid="uid://dbp2cit8ypkwo" path="res://assets/Yemek/Simit.png" id="35_4nrv4"]
-[ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Skin/C4.png" id="35_oftdb"]
+[ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Görünüm/C4.png" id="35_oftdb"]
 [ext_resource type="Texture2D" uid="uid://11i6jbvv8b5j" path="res://assets/Yemek/Pogaca.png" id="36_bcol2"]
 [ext_resource type="Script" uid="uid://bpimmqhveqag6" path="res://src/mainscene/tank.gd" id="39_abthc"]
 [ext_resource type="Texture2D" uid="uid://b0hp2bpeu8cfc" path="res://assets/Diken.png" id="39_bcol2"]
-[ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Skin/Yüz.png" id="39_us3vy"]
+[ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Görünüm/Yüz.png" id="39_us3vy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8omi5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4e0h"]
+transparency = 1
 albedo_color = Color(0.25621453, 0.25083402, 0.2615857, 1)
 albedo_texture = ExtResource("4_45aoq")
 
 [sub_resource type="BoxMesh" id="BoxMesh_c67pv"]
 material = SubResource("StandardMaterial3D_g4e0h")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8omi5"]
-
-[sub_resource type="Gradient" id="Gradient_so3g5"]
-offsets = PackedFloat32Array(0, 0.7916667, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.36925527, 0.6917124, 0.8491331, 1, 0.3872557, 0.70183605, 0.8805895, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_45aoq"]
-gradient = SubResource("Gradient_so3g5")
-fill_from = Vector2(0, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_so3g5"]
 albedo_color = Color(1, 1, 0, 1)
-metallic = 0.82
+metallic = 1.0
 metallic_specular = 1.0
 roughness = 0.32
 
 [sub_resource type="TextMesh" id="TextMesh_45aoq"]
 material = SubResource("StandardMaterial3D_so3g5")
-text = "Yenküpün Evi"
+text = "Yenküp'ün Evi"
+font = ExtResource("4_fn42i")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6us46"]
 albedo_color = Color(0.49208158, 5.715527e-07, 2.1658838e-07, 1)
@@ -184,27 +179,19 @@ transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, -3.6, 0)
 [node name="Ev" type="StaticBody3D" parent="." groups=["sınır"]]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 30.997402, 4.489689, 30.813799)
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ev"]
+shape = SubResource("BoxShape3D_8omi5")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ev"]
 mesh = SubResource("BoxMesh_c67pv")
 skeleton = NodePath("../CollisionShape3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ev"]
-shape = SubResource("BoxShape3D_8omi5")
-
-[node name="Pencere1" type="Sprite3D" parent="Ev"]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.044387102, -0.06347075, -0.5038912)
-texture = SubResource("GradientTexture2D_45aoq")
-
-[node name="Pencere2" type="Sprite3D" parent="Ev"]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.049449205, 0.016071051, 0.5012758)
-texture = SubResource("GradientTexture2D_45aoq")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Ev"]
+[node name="YenküpMetin" type="MeshInstance3D" parent="Ev"]
 transform = Transform3D(-0.0076175453, 9.1474874e-05, -0.49994197, 0.0060037896, 0.49996394, -6.7443013e-13, 0.4999059, -0.006003093, -0.007618095, -0.5027759, -0.06222096, 0)
 mesh = SubResource("TextMesh_45aoq")
 skeleton = NodePath("")
 
-[node name="Sprite3D" type="Sprite3D" parent="Ev"]
+[node name="Kapı" type="Sprite3D" parent="Ev"]
 transform = Transform3D(-4.3711392e-08, 0, 1, 0, 1, 0, -1, 0, -4.3711392e-08, -0.5, -0.39, 0.054071665)
 texture = ExtResource("6_w7vup")
 
@@ -247,7 +234,7 @@ shape = SubResource("BoxShape3D_6us46")
 debug_color = Color(0, 0, 0, 0.41960785)
 
 [node name="Kardeş" type="Area3D" parent="."]
-transform = Transform3D(0.01162285, -0.49986488, 2.1849788e-08, 0, -2.1855694e-08, -0.5, 0.49986488, 0.01162285, -5.080509e-10, 23.571123, -0.25, 32.21379)
+transform = Transform3D(0.49999997, 0, 0, 0, 0.49999997, 0, 0, 0, 0.5, 23.571123, -0.25, 32.21379)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Kardeş"]
 shape = SubResource("BoxShape3D_d23kq")
@@ -256,7 +243,7 @@ shape = SubResource("BoxShape3D_d23kq")
 mesh = SubResource("BoxMesh_kflxq")
 
 [node name="Yüz" type="Sprite3D" parent="Kardeş"]
-transform = Transform3D(-1, -1.509958e-07, 6.600236e-15, 0, -4.371139e-08, -1, 1.509958e-07, -1, 4.371139e-08, 0, 0.5189298, -2.268314e-08)
+transform = Transform3D(0.9999989, 0, 0, 0, 0.99999845, 0, 0, 0, 0.9999992, 0.01694107, -0.0038131475, -0.50076294)
 texture = ExtResource("12_kflxq")
 
 [node name="GizliYerküp" type="CharacterBody3D" parent="."]

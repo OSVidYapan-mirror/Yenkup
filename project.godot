@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Yenküp"
-config/version="2.9"
+config/version="3.0"
 run/main_scene="uid://bqamiv708ugx7"
 boot_splash/bg_color=Color(0, 0.41960785, 0.02745098, 1)
 config/features=PackedStringArray("26.3", "GL Compatibility", "Redot")
@@ -42,7 +42,7 @@ c4=""
 [gui]
 
 theme/default_font_antialiasing=2
-theme/custom_font="uid://c54jjpq262uxx"
+theme/custom_font="uid://dtsieumbj1l6t"
 
 [input]
 
@@ -89,6 +89,10 @@ ui_jump={
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://Çeviri/Çeviri.tr.translation", "res://Çeviri/Çeviri.en.translation")
 
 [rendering]
 

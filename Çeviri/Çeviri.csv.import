@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cwqcn8cjl7nrs"
+
+[deps]
+
+files=["res://Çeviri/Çeviri.tr.translation", "res://Çeviri/Çeviri.en.translation"]
+
+source_file="res://Çeviri/Çeviri.csv"
+dest_files=["res://Çeviri/Çeviri.tr.translation", "res://Çeviri/Çeviri.en.translation"]
+
+[params]
+
+compress=true
+delimiter=0

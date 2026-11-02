@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://bn6bqmhm3c7g5"]
+[gd_scene load_steps=64 format=3 uid="uid://bn6bqmhm3c7g5"]
 
 [ext_resource type="Texture2D" uid="uid://crpt2ludp7d8y" path="res://assets/Skin/Çim.png" id="1_2w4jd"]
 [ext_resource type="Script" uid="uid://dkdxy3r50pray" path="res://src/ui.gd" id="1_ajxsv"]
@@ -13,15 +13,23 @@
 [ext_resource type="Texture2D" uid="uid://dgmjq8wajn0qr" path="res://assets/Dügme/Geri.png" id="9_11w1s"]
 [ext_resource type="Texture2D" uid="uid://v8htybqwfqfb" path="res://assets/Dügme/Ev.png" id="10_h4m8o"]
 [ext_resource type="Texture2D" uid="uid://fqrmhjxhdn3f" path="res://assets/Dügme/Sol.png" id="11_h4m8o"]
+[ext_resource type="Texture2D" uid="uid://ccd468bgg63ma" path="res://assets/Dügme/İleriBas.png" id="11_kc8c3"]
 [ext_resource type="Texture2D" uid="uid://don568q25yttl" path="res://assets/Dügme/Yinele.png" id="12_frfis"]
+[ext_resource type="Texture2D" uid="uid://bpq6ldhnff3jr" path="res://assets/Dügme/GeriBas.png" id="13_8ecnp"]
 [ext_resource type="Texture2D" uid="uid://b87kw8ydyrccb" path="res://assets/Dügme/Sağ.png" id="13_frfis"]
+[ext_resource type="Texture2D" uid="uid://dp8nccalfxlho" path="res://assets/Dügme/EvBas.png" id="15_bup8t"]
 [ext_resource type="Texture2D" uid="uid://dpfyfvyvsouxk" path="res://assets/Dügme/Zıpla.png" id="15_sn4hj"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="16_xnekm"]
+[ext_resource type="Texture2D" uid="uid://c83s850jx5ecy" path="res://assets/Dügme/YineleBas.png" id="17_8f1an"]
+[ext_resource type="Texture2D" uid="uid://ct14ohflyehka" path="res://assets/Dügme/ZıplaBas.png" id="18_3wmdk"]
 [ext_resource type="Texture2D" uid="uid://coinm8owsjp1j" path="res://assets/Hikaye/Mutlu???.png" id="18_4wvqa"]
 [ext_resource type="Texture2D" uid="uid://b8u3jy2epeyaq" path="res://assets/Hikaye/Mutlu.png" id="19_21vk2"]
+[ext_resource type="Texture2D" uid="uid://by4iwfwn0m3im" path="res://assets/Dügme/KameraBas.png" id="19_wcd63"]
 [ext_resource type="Texture2D" uid="uid://6fjmrrcfln5h" path="res://assets/Hikaye/Üzgün.png" id="20_mijv8"]
 [ext_resource type="Texture2D" uid="uid://dho64vc0awtpw" path="res://assets/Hikaye/Rekor.png" id="21_1bld7"]
 [ext_resource type="AudioStream" uid="uid://dkhlof4hp3jfj" path="res://assets/Müzik/S31-Going Deep.ogg" id="23_5mndv"]
+[ext_resource type="Texture2D" uid="uid://dcbly7i1sxwxk" path="res://assets/Dügme/SağBas.png" id="23_wcd63"]
+[ext_resource type="Texture2D" uid="uid://dpxy4ub03a34" path="res://assets/Dügme/SolBas.png" id="25_tynd6"]
 [ext_resource type="Texture2D" uid="uid://dkypycqxu3e8a" path="res://assets/Yenküpceset.png" id="30_11w1s"]
 
 [sub_resource type="Environment" id="Environment_2w4jd"]
@@ -304,13 +312,13 @@ text = "-5"
 [node name="İleridüğme" type="TouchScreenButton" parent="UI"]
 position = Vector2(1, 938)
 texture_normal = ExtResource("7_ddl4y")
-texture_pressed = ExtResource("7_ddl4y")
+texture_pressed = ExtResource("11_kc8c3")
 action = "ui_up"
 
 [node name="Geridüğme" type="TouchScreenButton" parent="UI"]
 position = Vector2(1, 1069)
 texture_normal = ExtResource("9_11w1s")
-texture_pressed = ExtResource("9_11w1s")
+texture_pressed = ExtResource("13_8ecnp")
 action = "ui_down"
 
 [node name="Kontroller" type="Control" parent="UI"]
@@ -326,34 +334,34 @@ grow_vertical = 2
 [node name="EvDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
 position = Vector2(-131, -600)
 texture_normal = ExtResource("10_h4m8o")
-texture_pressed = ExtResource("10_h4m8o")
+texture_pressed = ExtResource("15_bup8t")
 
 [node name="YineleDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
 position = Vector2(-262, -600)
 texture_normal = ExtResource("12_frfis")
-texture_pressed = ExtResource("12_frfis")
+texture_pressed = ExtResource("17_8f1an")
 
 [node name="KameraDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
 position = Vector2(-394, -600)
 texture_normal = ExtResource("5_qvbwn")
-texture_pressed = ExtResource("5_qvbwn")
+texture_pressed = ExtResource("19_wcd63")
 
 [node name="ZıplaDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
 position = Vector2(-265, 469)
 texture_normal = ExtResource("15_sn4hj")
-texture_pressed = ExtResource("15_sn4hj")
+texture_pressed = ExtResource("18_3wmdk")
 action = "ui_jump"
 
 [node name="SolDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
 position = Vector2(-397, 469)
 texture_normal = ExtResource("11_h4m8o")
-texture_pressed = ExtResource("11_h4m8o")
+texture_pressed = ExtResource("23_wcd63")
 action = "rotate_left"
 
 [node name="SağDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
 position = Vector2(-133, 469)
 texture_normal = ExtResource("13_frfis")
-texture_pressed = ExtResource("13_frfis")
+texture_pressed = ExtResource("25_tynd6")
 action = "rotate_right"
 
 [node name="SonPencere" type="Window" parent="UI"]
