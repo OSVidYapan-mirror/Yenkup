@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://bqamiv708ugx7"]
+[gd_scene load_steps=61 format=3 uid="uid://bqamiv708ugx7"]
 
 [ext_resource type="Script" uid="uid://b5rc8anqb03yj" path="res://src/lobi.gd" id="1_ajweq"]
 [ext_resource type="Texture2D" uid="uid://b6ue3mllrsgfc" path="res://assets/Yenküp.png" id="2_fiu4t"]
@@ -31,7 +31,6 @@
 [ext_resource type="Texture2D" uid="uid://gkm0r7e1idea" path="res://assets/Düğme/Müzik.png" id="38_c0vbl"]
 [ext_resource type="Texture2D" uid="uid://dgyfawmqcviij" path="res://assets/Düğme/RenkBas.png" id="38_rjwph"]
 [ext_resource type="Texture2D" uid="uid://b8u3jy2epeyaq" path="res://assets/Hikaye/Mutlu.png" id="38_rmba5"]
-[ext_resource type="Texture2D" uid="uid://diihobv0fqa06" path="res://assets/Düğme/MüzikBas.png" id="39_6imgl"]
 [ext_resource type="Texture2D" uid="uid://6fjmrrcfln5h" path="res://assets/Hikaye/Üzgün.png" id="39_a5k10"]
 [ext_resource type="Texture2D" uid="uid://cv5mo8331a3yh" path="res://assets/Düğme/AkşamBas.png" id="40_a5k10"]
 [ext_resource type="Texture2D" uid="uid://d1gxfsora8r7u" path="res://assets/Düğme/GüneşBas.png" id="40_o7rge"]
@@ -543,7 +542,6 @@ compositor = SubResource("Compositor_t03lv")
 [node name="Müzik" type="TouchScreenButton" parent="AyarlarDüğme/AyarlarPencere"]
 position = Vector2(394, 225)
 texture_normal = ExtResource("38_c0vbl")
-texture_pressed = ExtResource("39_6imgl")
 
 [node name="Kırmızı" type="TouchScreenButton" parent="AyarlarDüğme/AyarlarPencere"]
 modulate = Color(1, 0, 0, 1)

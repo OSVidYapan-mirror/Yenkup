@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://d2nj7yxsmcxoj" path="res://src/mainscene/gizliyerküp.gd" id="9_wwwsa"]
 [ext_resource type="Texture2D" uid="uid://bfw8wblcumjm3" path="res://assets/Görünüm/KardeşYüz.png" id="12_kflxq"]
 [ext_resource type="Texture2D" uid="uid://bhsaqsl0nth33" path="res://assets/Görünüm/Kutu.png" id="16_a5ri5"]
-[ext_resource type="AudioStream" uid="uid://c1kw6dp8epghm" path="res://assets/Müzik/bang_01.ogg" id="19_wwwsa"]
+[ext_resource type="AudioStream" uid="uid://dandc0g7giybn" path="res://assets/Müzik/bang.ogg" id="20_fn42i"]
 [ext_resource type="Texture2D" uid="uid://jr38i4cgayeh" path="res://assets/Düğme/Renk.png" id="22_kse5y"]
 [ext_resource type="Texture2D" uid="uid://lrvu5lhqtrip" path="res://assets/Görünüm/GizliYerküpYüz.png" id="30_bjmox"]
 [ext_resource type="Script" uid="uid://cy44eks5dodxm" path="res://src/mainscene/yenküp.gd" id="32_d23kq"]
@@ -512,7 +512,7 @@ mesh = SubResource("CylinderMesh_ydxn6")
 skeleton = NodePath("../../../..")
 
 [node name="TankSes" type="AudioStreamPlayer3D" parent="TankVücüt/TankKafa"]
-stream = ExtResource("19_wwwsa")
+stream = ExtResource("20_fn42i")
 
 [node name="Timer" type="Timer" parent="."]
 process_mode = 3

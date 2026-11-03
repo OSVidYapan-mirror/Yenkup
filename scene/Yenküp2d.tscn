@@ -3,23 +3,23 @@
 [ext_resource type="PackedScene" uid="uid://bn6bqmhm3c7g5" path="res://scene/Birleşik.tscn" id="1_82x7h"]
 [ext_resource type="Script" uid="uid://dmrlu4cdms86s" path="res://src/mainscene2d/main2d.gd" id="1_in46o"]
 [ext_resource type="Script" uid="uid://tkp1qupkewsd" path="res://src/mainscene2d/yenküp2d.gd" id="2_efubw"]
-[ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Skin/C4.png" id="2_ic0lq"]
-[ext_resource type="Texture2D" uid="uid://po0wepovvy7k" path="res://assets/Skin/Tugla.png" id="3_e13tw"]
-[ext_resource type="Texture2D" uid="uid://cet6r615byrxo" path="res://assets/2D/Ağaç.png" id="3_tp5lk"]
-[ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Skin/Yüz.png" id="6_efubw"]
-[ext_resource type="Texture2D" uid="uid://dwjaypsj5r8od" path="res://assets/2D/GizliYerküp.png" id="7_e13tw"]
+[ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Görünüm/C4.png" id="2_ic0lq"]
+[ext_resource type="Texture2D" uid="uid://b6ue3mllrsgfc" path="res://assets/Yenküp.png" id="2_in46o"]
+[ext_resource type="Texture2D" uid="uid://cet6r615byrxo" path="res://assets/2B/Ağaç.png" id="3_tp5lk"]
+[ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Görünüm/Yüz.png" id="6_efubw"]
+[ext_resource type="Texture2D" uid="uid://dwjaypsj5r8od" path="res://assets/2B/GizliYerküp.png" id="7_e13tw"]
 [ext_resource type="Script" uid="uid://bqgwwc63ufsvq" path="res://src/mainscene2d/yüz2d.gd" id="7_tp5lk"]
 [ext_resource type="Script" uid="uid://dxasxooeatshk" path="res://src/mainscene2d/pide2d.gd" id="9_tp5lk"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="10_r33x4"]
 [ext_resource type="Texture2D" uid="uid://dbp2cit8ypkwo" path="res://assets/Yemek/Simit.png" id="13_3y7on"]
 [ext_resource type="Script" uid="uid://cchbukqqgjcq0" path="res://src/mainscene2d/gizliyerküp2d.gd" id="14_efubw"]
 [ext_resource type="Texture2D" uid="uid://11i6jbvv8b5j" path="res://assets/Yemek/Pogaca.png" id="14_tnm7o"]
-[ext_resource type="Texture2D" uid="uid://cf1dux4s0srgx" path="res://assets/2D/Çiçek/Çiçek1.png" id="15_efubw"]
-[ext_resource type="Texture2D" uid="uid://csddn2aa5im8i" path="res://assets/2D/Çiçek/Çiçek2.png" id="16_in46o"]
-[ext_resource type="Texture2D" uid="uid://c570lkvrkelgj" path="res://assets/2D/Çiçek/Çiçek3.png" id="17_tp5lk"]
-[ext_resource type="Texture2D" uid="uid://twhw7fb6r0ws" path="res://assets/2D/Çiçek/Çiçek4.png" id="18_e13tw"]
+[ext_resource type="Texture2D" uid="uid://cf1dux4s0srgx" path="res://assets/2B/Çiçek/Çiçek1.png" id="15_efubw"]
+[ext_resource type="Texture2D" uid="uid://csddn2aa5im8i" path="res://assets/2B/Çiçek/Çiçek2.png" id="16_in46o"]
+[ext_resource type="Texture2D" uid="uid://c570lkvrkelgj" path="res://assets/2B/Çiçek/Çiçek3.png" id="17_tp5lk"]
+[ext_resource type="Texture2D" uid="uid://twhw7fb6r0ws" path="res://assets/2B/Çiçek/Çiçek4.png" id="18_e13tw"]
 [ext_resource type="Texture2D" uid="uid://b0hp2bpeu8cfc" path="res://assets/Diken.png" id="19_76ecl"]
-[ext_resource type="Texture2D" uid="uid://dxfbgn6glgoau" path="res://assets/2D/Çiçek/Çiçek5.png" id="19_mlftw"]
+[ext_resource type="Texture2D" uid="uid://dxfbgn6glgoau" path="res://assets/2B/Çiçek/Çiçek5.png" id="19_mlftw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76ecl"]
 size = Vector2(80.25, 80.5)
@@ -53,6 +53,13 @@ radius = 40.05
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_in46o")
 
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(5060, 3142)
+texture = ExtResource("2_in46o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2583, 1510)
+
 [node name="Yüzey" parent="." instance=ExtResource("1_82x7h")]
 
 [node name="TuglaDuvar" type="StaticBody2D" parent="."]
@@ -63,12 +70,6 @@ self_modulate = Color(1, 0, 0, 1)
 position = Vector2(2607, 1563)
 build_mode = 1
 polygon = PackedVector2Array(2512, 1583, 2512, -1417, -2488, -1417, -2488, 1583)
-
-[node name="Polygon2D" type="Polygon2D" parent="TuglaDuvar/Sınır"]
-position = Vector2(-24, -53)
-texture = ExtResource("3_e13tw")
-invert_enabled = true
-polygon = PackedVector2Array(-2469, -1371, 2536, -1364, 2536, 1636, -2464, 1638)
 
 [node name="Ağaç" type="CollisionShape2D" parent="TuglaDuvar"]
 position = Vector2(2500, 1000)

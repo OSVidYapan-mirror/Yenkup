@@ -17,7 +17,7 @@ func _ready():
 func _on_oyna_düğme_released():
 	$OynaDüğme/OyunModu.show()
 func _on_oyun_modu_close_requested():
-	$OynaDüğme/OyunMod.hide()
+	$"OynaDüğme/OyunModu".hide()
 func _on_klasik_released():
 	get_tree().change_scene_to_file("res://scene/Yenküp.tscn")
 func _on_kolay_released():

@@ -9,7 +9,7 @@ Yaptığım ilk video oyunumun Godot/Redot'ta yeniden yazılmış hali.
 Bu oyunda sen şirin bir küpsün ve amacın pideleri yiyerek en yüksek skor'a ulaşmak. Daha fazlası için oyundaki öğreticiye tıkla.
 
 ### Yayınlamalar
-Codeberg'de sadece kaynak kodu yayınlanacaktır eğer derlenmiş yapıları istiyorsan itch.io linkini ziyaret edebilirsin.
+Github'da sadece kaynak kodu yayınlanacaktır eğer derlenmiş yapıları istiyorsan itch.io linkini ziyaret edebilirsin.
 
 Itch.io linki: [https://winfilmiyapan103.itch.io/yenkup](https://winfilmiyapan103.itch.io/yenkup)
 
@@ -26,7 +26,7 @@ Bozuk olduğu için, lütfen varsayılan imzalama işlemini kullanma. APK'yi imz
 ./apksigner sign -ks Yenküp.jks Yenküp.apk
 
 ### Lisans
-LICENSE klasörünü görün. Kısaca bu proje ek haklar ile CC0 lisansındadır ama bu üçüncü parti olan şeylere uygulamaz. 
+LICENSE klasörünü görün. Kısaca bu proje ek izinler ile CC0 ve Unlicense ile çift lisanslıdır ama bu üçüncü parti olan şeylere uygulamaz.
 
 ___
 
@@ -37,7 +37,7 @@ My first video game rewritten in Godot/Redot.
 In this game you are a little cube and your goal is to eat the pides while escaping your enemies. See more on the game tutorial itself.
 
 ### Publishing
-In codeberg, only the source code will be released and the executables can be found at itch.io
+In Github, only the source code will be released and the executables can be found at itch.io
 
 Itch.io link: https://winfilmiyapan103.itch.io/yenkup
 
@@ -51,7 +51,7 @@ Android Platorm ve Build tools (For Android)
 ### APK Signing
 Because its broken, please do not use the built in signing system. This command will sign the apk manually.(Name: OSVidYapan Password: 111111)
 
-./apksigner sign -ks Yenküp.jks Yenküp.apk 
+./apksigner sign -ks Yenküp.jks Yenküp.apk
 
 ### License
-See the LICENSE folder. TLDR this project is under CC0 with additional rights granted. This license does not apply to third party stuff.
+See the LICENSE folder. TLDR this project is dual licensed under Unlicense and CC0 with additional permissions granted. These licenses do not apply to third party stuff.
