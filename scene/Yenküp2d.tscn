@@ -1,10 +1,9 @@
-[gd_scene load_steps=30 format=3 uid="uid://b4xg250v6otee"]
+[gd_scene load_steps=31 format=3 uid="uid://b4xg250v6otee"]
 
 [ext_resource type="PackedScene" uid="uid://bn6bqmhm3c7g5" path="res://scene/Birleşik.tscn" id="1_82x7h"]
 [ext_resource type="Script" uid="uid://dmrlu4cdms86s" path="res://src/mainscene2d/main2d.gd" id="1_in46o"]
 [ext_resource type="Script" uid="uid://tkp1qupkewsd" path="res://src/mainscene2d/yenküp2d.gd" id="2_efubw"]
 [ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Görünüm/C4.png" id="2_ic0lq"]
-[ext_resource type="Texture2D" uid="uid://b6ue3mllrsgfc" path="res://assets/Yenküp.png" id="2_in46o"]
 [ext_resource type="Texture2D" uid="uid://cet6r615byrxo" path="res://assets/2B/Ağaç.png" id="3_tp5lk"]
 [ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Görünüm/Yüz.png" id="6_efubw"]
 [ext_resource type="Texture2D" uid="uid://dwjaypsj5r8od" path="res://assets/2B/GizliYerküp.png" id="7_e13tw"]
@@ -20,6 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://twhw7fb6r0ws" path="res://assets/2B/Çiçek/Çiçek4.png" id="18_e13tw"]
 [ext_resource type="Texture2D" uid="uid://b0hp2bpeu8cfc" path="res://assets/Diken.png" id="19_76ecl"]
 [ext_resource type="Texture2D" uid="uid://dxfbgn6glgoau" path="res://assets/2B/Çiçek/Çiçek5.png" id="19_mlftw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efubw"]
+size = Vector2(5104, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_in46o"]
+size = Vector2(68, 3398)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76ecl"]
 size = Vector2(80.25, 80.5)
@@ -53,23 +58,30 @@ radius = 40.05
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_in46o")
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(5060, 3142)
-texture = ExtResource("2_in46o")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(2583, 1510)
-
 [node name="Yüzey" parent="." instance=ExtResource("1_82x7h")]
 
 [node name="TuglaDuvar" type="StaticBody2D" parent="."]
 z_index = 1
 
-[node name="Sınır" type="CollisionPolygon2D" parent="TuglaDuvar"]
-self_modulate = Color(1, 0, 0, 1)
-position = Vector2(2607, 1563)
-build_mode = 1
-polygon = PackedVector2Array(2512, 1583, 2512, -1417, -2488, -1417, -2488, 1583)
+[node name="Sınır1" type="CollisionShape2D" parent="TuglaDuvar"]
+position = Vector2(2553, 3310)
+shape = SubResource("RectangleShape2D_efubw")
+debug_color = Color(1, 0, 0, 0.54509807)
+
+[node name="Sınır2" type="CollisionShape2D" parent="TuglaDuvar"]
+position = Vector2(2553, 0)
+shape = SubResource("RectangleShape2D_efubw")
+debug_color = Color(1, 0, 0, 0.54509807)
+
+[node name="Sınır3" type="CollisionShape2D" parent="TuglaDuvar"]
+position = Vector2(5139, 1654)
+shape = SubResource("RectangleShape2D_in46o")
+debug_color = Color(0.7738557, 7.70092e-07, 5.7756904e-07, 0.7294118)
+
+[node name="Sınır4" type="CollisionShape2D" parent="TuglaDuvar"]
+position = Vector2(-33, 1655)
+shape = SubResource("RectangleShape2D_in46o")
+debug_color = Color(0.6322254, 1.9492954e-06, 3.3691526e-07, 0.7294118)
 
 [node name="Ağaç" type="CollisionShape2D" parent="TuglaDuvar"]
 position = Vector2(2500, 1000)
@@ -114,11 +126,11 @@ debug_color = Color(0.98229, 0, 0.363517, 0.42)
 offset_left = -32.0
 offset_top = -32.0
 offset_right = 32.0
-offset_bottom = 32.666626
+offset_bottom = 32.666748
 color = Color(1, 1, 0, 1)
 
-[node name="Yüz" type="Sprite2D" parent="Yenküp/Renk"]
-position = Vector2(47, 32)
+[node name="Yüz" type="Sprite2D" parent="Yenküp"]
+position = Vector2(15, 0)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("6_efubw")
 script = ExtResource("7_tp5lk")
@@ -133,7 +145,7 @@ z_index = 1
 shape = SubResource("RectangleShape2D_5r1jc")
 debug_color = Color(5.67943e-06, 0.619217, 0.800376, 0.42)
 
-[node name="GizliYerküp" type="CharacterBody2D" parent="." groups=["düşman"]]
+[node name="GizliYerküp" type="CharacterBody2D" parent="."]
 z_index = 1
 position = Vector2(2500, 2000)
 script = ExtResource("14_efubw")
@@ -148,7 +160,7 @@ shape = SubResource("RectangleShape2D_4cmfj")
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("7_e13tw")
 
-[node name="Area2D" type="Area2D" parent="GizliYerküp"]
+[node name="Area2D" type="Area2D" parent="GizliYerküp" groups=["düşman"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GizliYerküp/Area2D"]
 shape = SubResource("RectangleShape2D_qlg4q")
@@ -253,7 +265,7 @@ curve = SubResource("Curve2D_76ecl")
 position = Vector2(189, 140)
 rotation = 1.5721142
 
-[node name="DuvarDiken" type="CharacterBody2D" parent="Path2D/PathFollow2D" groups=["düşman"]]
+[node name="DuvarDiken" type="Area2D" parent="Path2D/PathFollow2D" groups=["düşman"]]
 position = Vector2(41, -20)
 scale = Vector2(2, 2)
 
@@ -265,7 +277,7 @@ position = Vector2(1.00403, -0.995951)
 scale = Vector2(1.53172, 1.53645)
 texture = ExtResource("19_76ecl")
 
-[node name="DönerDiken" type="CharacterBody2D" parent="." groups=["düşman"]]
+[node name="DönerDiken" type="Area2D" parent="." groups=["düşman"]]
 position = Vector2(2500, 2000)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DönerDiken"]
@@ -303,9 +315,7 @@ position = Vector2(1187, 1663.75)
 texture = ExtResource("19_mlftw")
 
 [connection signal="area_entered" from="Yenküp/Area2d" to="Yenküp" method="_on_area_2d_area_entered"]
-[connection signal="body_entered" from="Yenküp/Area2d" to="Yenküp" method="_on_area_2d_body_entered"]
 [connection signal="area_entered" from="GizliYerküp/Area2D" to="GizliYerküp" method="_on_area_2d_area_entered"]
-[connection signal="body_entered" from="GizliYerküp/Area2D" to="GizliYerküp" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Pide" to="Pide" method="_on_body_entered"]
 [connection signal="body_entered" from="Pide2" to="Pide2" method="_on_body_entered"]
 [connection signal="body_entered" from="Pide3" to="Pide3" method="_on_body_entered"]

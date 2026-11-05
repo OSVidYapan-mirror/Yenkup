@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cy44eks5dodxm" path="res://src/mainscene/yenküp.gd" id="3_bi7ml"]
 [ext_resource type="Script" uid="uid://d2nj7yxsmcxoj" path="res://src/mainscene/gizliyerküp.gd" id="6_bi7ml"]
 [ext_resource type="AudioStream" uid="uid://dandc0g7giybn" path="res://assets/Müzik/bang.ogg" id="14_bi7ml"]
-[ext_resource type="Texture2D" uid="uid://jr38i4cgayeh" path="res://assets/Düğme/Renk.png" id="22_kse5y"]
+[ext_resource type="Texture2D" uid="uid://8tg4xyna5i1g" path="res://assets/Düğme/TR.png" id="22_kse5y"]
 [ext_resource type="Texture2D" uid="uid://lrvu5lhqtrip" path="res://assets/Görünüm/GizliYerküpYüz.png" id="30_bjmox"]
 [ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Görünüm/Yüz.png" id="32_4nrv4"]
 [ext_resource type="Script" uid="uid://ce0hemdjfnat" path="res://src/mainscene/pide.gd" id="33_abthc"]

@@ -1,7 +1,6 @@
 extends Control
 var conf = ConfigFile.new()
-# Load here language from the user settings file
-
+#Başlatım
 func _ready():
 	$YenküpLevha.text = str(ProjectSettings.get_setting("application/config/name")) + " " + str(ProjectSettings.get_setting("application/config/version"))
 	conf.load("user://Yenküp.conf")
@@ -12,7 +11,6 @@ func _ready():
 	else: 
 		$AyarlarDüğme/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzikyok.png")
 		$AyarlarDüğme/AyarlarPencere/Müzik.texture_pressed = load("res://assets/Düğme/MüzikyokBas.png")
-##Dügmelerin basımı ve etkileri
 #Oyna
 func _on_oyna_düğme_released():
 	$OynaDüğme/OyunModu.show()
@@ -38,9 +36,7 @@ func _on_öğretici_düğme_released():
 func _on_öğreten_pencere_close_requested():
 	$ÖğreticiDüğme/ÖğretenPencere.hide()
 	$ÖğreticiDüğme/ÖğretenPencere/EN.stop()
-	$ÖğreticiDüğme/ÖğretenPencere/EN.hide()
 	$ÖğreticiDüğme/ÖğretenPencere/TR.stop()
-	$ÖğreticiDüğme/ÖğretenPencere/TR.hide()
 #Hikaye
 func _on_hikaye_düğme_released():
 	$HikayeDüğme/HikayePencere.show()
@@ -56,23 +52,9 @@ func _on_ayarlar_düğme_released():
 	$AyarlarDüğme/AyarlarPencere.show()
 func _on_ayarlar_close_requested():
 	$AyarlarDüğme/AyarlarPencere.hide()
-	conf.save("user://Yenküp.conf")
-func _on_kırmızı_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(1,0,0)) 
-func _on_sarı_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(1,1,0))
-func _on_aqua_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(0,1,0.7))
-func _on_mavi_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(0,0,1))
-func _on_mor_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(0.5,0,1))
-func _on_siyah_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(0.2,0.2,0.2))
-func _on_kahverengi_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(0.5,0.3,0))
-func _on_zeytin_released() -> void:
-	conf.set_value("Yenküp","Renk", Color(0.5,0.5,0))
+	conf.save("user://Yenküp.conf") 
+func _on_color_picker_color_changed(color: Color) -> void:
+	conf.set_value("Yenküp", "Renk", Color($"AyarlarDüğme/AyarlarPencere/ColorPicker".color)) 
 func _on_gündüz_released() -> void:
 	conf.set_value("Gökyüzü","Renk", Color(0.5,0.7,1))
 func _on_akşam_released() -> void:
@@ -81,8 +63,6 @@ func _on_gece_released() -> void:
 	conf.set_value("Gökyüzü","Renk", Color(0,0.05,0.2))
 func _on_bulutlu_released() -> void:
 	conf.set_value("Gökyüzü","Renk", Color(0.7,0.7,0.7))
-func _on_karanlık_released() -> void:
-	conf.set_value("Gökyüzü","Renk", Color(0.2,0.2,0.2))
 func _on_müzik_released() -> void:
 	if conf.get_value("Arayüz","Müzik") == true:
 		$AyarlarDüğme/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzikyok.png")

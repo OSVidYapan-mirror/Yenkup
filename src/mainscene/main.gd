@@ -16,8 +16,8 @@ func _ready():
 	$C43.position=Vector3(randi_range(-55,55), (-0.99), randi_range(-55,55))
 	$C44.position=Vector3(randi_range(-55,55), (-0.99), randi_range(-55,55))
 	$GizliYerküp.position=Vector3(randi_range(-55,55), (0), randi_range(-55,55))
-	$Kutu1.position=Vector3(randi_range(-55,55), (0), randf_range(-55,55))
-	$Kutu2.position=Vector3(randi_range(-55,55), (0), randf_range(-55,55))
+	$Kutu1.position=Vector3(randi_range(-55,55), (0), randi_range(-55,55))
+	$Kutu2.position=Vector3(randi_range(-55,55), (0), randi_range(-55,55))
 	$Kutu3.position=Vector3(randi_range(-55,55), (0.035), randi_range(-55,55))
 	$Yüzey/Ağaç1.position=Vector3(randf_range(-0.5,0.5), (0.05), randf_range(-0.5,0.5))
 	$Yüzey/Ağaç2.position=Vector3(randf_range(-0.5,0.5), (0.05), randf_range(-0.5,0.5))
@@ -45,8 +45,7 @@ func _physics_process(delta: float):
 	if not $Kardeş == null:
 		$"Kardeş".look_at($"../Yenküp".position)
 		$"Kardeş".look_at($Yenküp.transform.origin, Vector3.UP)
-	if Yenküp.score > 49:
-		if not $Kardeş == null:
+		if Yenküp.score > 49:
 			$Yüzey/UI/SonPencere.show()
 			$Yüzey/UI/SonPencere/RekorSon.show()
 			$Kardeş.queue_free()
