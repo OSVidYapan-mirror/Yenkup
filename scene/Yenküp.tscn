@@ -124,6 +124,7 @@ metallic_specular = 0.0
 metallic_texture = ExtResource("22_kse5y")
 
 [sub_resource type="BoxMesh" id="BoxMesh_uq62c"]
+lightmap_size_hint = Vector2i(25, 38)
 material = SubResource("StandardMaterial3D_3ifg2")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lc6he"]
@@ -403,7 +404,6 @@ wait_time = 0.7
 autostart = true
 
 [node name="Kutu1" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4655952)
 mass = 0.001
 physics_material_override = SubResource("PhysicsMaterial_bi7ml")
 
@@ -433,7 +433,6 @@ shape = SubResource("BoxShape3D_bi7ml")
 mesh = SubResource("BoxMesh_uq62c")
 
 [node name="Kutu4" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
 physics_material_override = SubResource("PhysicsMaterial_uq62c")
 
 [node name="KutuŞekil" type="CollisionShape3D" parent="Kutu4"]
