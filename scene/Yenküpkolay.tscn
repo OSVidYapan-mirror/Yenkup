@@ -1,13 +1,15 @@
-[gd_scene load_steps=35 format=3 uid="uid://cl7g2oerxqxog"]
+[gd_scene load_steps=37 format=3 uid="uid://cl7g2oerxqxog"]
 
 [ext_resource type="Script" uid="uid://bhkevcuvty4ay" path="res://src/mainscene/main.gd" id="1_7cjc0"]
 [ext_resource type="PackedScene" uid="uid://bn6bqmhm3c7g5" path="res://scene/Birleşik.tscn" id="2_3ifg2"]
 [ext_resource type="Script" uid="uid://cy44eks5dodxm" path="res://src/mainscene/yenküp.gd" id="3_3ifg2"]
 [ext_resource type="Script" uid="uid://d2nj7yxsmcxoj" path="res://src/mainscene/gizliyerküp.gd" id="6_3ifg2"]
+[ext_resource type="Texture2D" uid="uid://bevbqp85yjvl2" path="res://assets/Yemek/Lahmacun.png" id="9_k3ba6"]
+[ext_resource type="Texture2D" uid="uid://cj6bbqwb42ouu" path="res://assets/Yemek/Açma.png" id="11_cur5j"]
+[ext_resource type="Texture2D" uid="uid://bixkdfqpmmngt" path="res://assets/Yemek/Yağlama.png" id="13_pgqca"]
 [ext_resource type="Texture2D" uid="uid://8tg4xyna5i1g" path="res://assets/Düğme/TR.png" id="22_kse5y"]
 [ext_resource type="Texture2D" uid="uid://lrvu5lhqtrip" path="res://assets/Görünüm/GizliYerküpYüz.png" id="30_bjmox"]
 [ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Görünüm/Yüz.png" id="32_4nrv4"]
-[ext_resource type="Script" uid="uid://ce0hemdjfnat" path="res://src/mainscene/pide.gd" id="33_abthc"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="34_bjmox"]
 [ext_resource type="Texture2D" uid="uid://dbp2cit8ypkwo" path="res://assets/Yemek/Simit.png" id="35_4nrv4"]
 [ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Görünüm/C4.png" id="35_oftdb"]
@@ -55,8 +57,8 @@ _data = {
 }
 point_count = 4
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_us3vy"]
-radius = 0.3411178
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ajjl"]
+size = Vector3(0.56677246, 0.45169067, 0.054763794)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5ajjl"]
 
@@ -95,10 +97,10 @@ fov = 37.849285
 [node name="KameraIlk" type="Camera3D" parent="Yenküp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Yenküp"]
+[node name="Yenküp_hacim" type="CollisionShape3D" parent="Yenküp"]
 shape = SubResource("BoxShape3D_7o3c3")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Yenküp"]
+[node name="Yenküp" type="MeshInstance3D" parent="Yenküp"]
 transform = Transform3D(1, 0, 0, 0, 0.021326311, -0.99977255, 0, 0.99977255, 0.021326311, 0, 0, 0)
 mesh = SubResource("BoxMesh_7o3c3")
 
@@ -106,9 +108,9 @@ mesh = SubResource("BoxMesh_7o3c3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5091338)
 texture = ExtResource("32_4nrv4")
 
-[node name="Area3D" type="Area3D" parent="Yenküp"]
+[node name="Alan" type="Area3D" parent="Yenküp"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Yenküp/Area3D"]
+[node name="Alan" type="CollisionShape3D" parent="Yenküp/Alan"]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
 shape = SubResource("BoxShape3D_6us46")
 debug_color = Color(0, 0, 0, 0.41960785)
@@ -117,16 +119,16 @@ debug_color = Color(0, 0, 0, 0.41960785)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.346981)
 script = ExtResource("6_3ifg2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GizliYerküp"]
+[node name="GizliYerküp_hacim" type="CollisionShape3D" parent="GizliYerküp"]
 shape = SubResource("BoxShape3D_fciaq")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="GizliYerküp"]
+[node name="GizliYerküp" type="MeshInstance3D" parent="GizliYerküp"]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0, 0, 0)
 mesh = SubResource("BoxMesh_76ecl")
 
-[node name="Area3D" type="Area3D" parent="GizliYerküp" groups=["düşman"]]
+[node name="Alan" type="Area3D" parent="GizliYerküp" groups=["düşman"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GizliYerküp/Area3D"]
+[node name="Alan" type="CollisionShape3D" parent="GizliYerküp/Alan"]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
 shape = SubResource("BoxShape3D_76ecl")
 
@@ -134,112 +136,105 @@ shape = SubResource("BoxShape3D_76ecl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.509)
 texture = ExtResource("30_bjmox")
 
-[node name="Pide" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Pide" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Pide"]
+[node name="Pide" type="Sprite3D" parent="Pide"]
 texture = ExtResource("34_bjmox")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pide"]
+[node name="Pide_hacim" type="CollisionShape3D" parent="Pide"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
-[node name="Pide2" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Ekmek" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Pide2"]
+[node name="Ekmek" type="Sprite3D" parent="Ekmek"]
 texture = ExtResource("34_bjmox")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pide2"]
+[node name="Ekmek_hacim" type="CollisionShape3D" parent="Ekmek"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
-[node name="Pide3" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Lahmacun" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Pide3"]
-texture = ExtResource("34_bjmox")
+[node name="Lahmacun" type="Sprite3D" parent="Lahmacun"]
+texture = ExtResource("9_k3ba6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pide3"]
+[node name="Lahmacun_hacim" type="CollisionShape3D" parent="Lahmacun"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
-[node name="Simit" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Simit" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Simit"]
+[node name="Simit" type="Sprite3D" parent="Simit"]
 texture = ExtResource("35_4nrv4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Simit"]
+[node name="Simit_hacim" type="CollisionShape3D" parent="Simit"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
-[node name="Simit2" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Açma" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Simit2"]
-texture = ExtResource("35_4nrv4")
+[node name="Açma" type="Sprite3D" parent="Açma"]
+texture = ExtResource("11_cur5j")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Simit2"]
+[node name="Açma_hacim" type="CollisionShape3D" parent="Açma"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
-[node name="Poğaça" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Poğaça" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Poğaça"]
+[node name="Poğaça" type="Sprite3D" parent="Poğaça"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03252232)
 texture = ExtResource("36_bcol2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Poğaça"]
+[node name="Poğaça_hacim" type="CollisionShape3D" parent="Poğaça"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
-[node name="Poğaça2" type="Area3D" parent="."]
-script = ExtResource("33_abthc")
+[node name="Yağlama" type="Area3D" parent="." groups=["yemek"]]
 
-[node name="Sprite3D" type="Sprite3D" parent="Poğaça2"]
+[node name="Yağlama" type="Sprite3D" parent="Yağlama"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03252232)
-texture = ExtResource("36_bcol2")
+texture = ExtResource("13_pgqca")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Poğaça2"]
+[node name="Yağlama_hacim" type="CollisionShape3D" parent="Yağlama"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010544658, 0)
 shape = SubResource("SphereShape3D_myktr")
 
 [node name="C41" type="Area3D" parent="." groups=["c4", "düşman"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="C41"]
+[node name="C4_hacim" type="CollisionShape3D" parent="C41"]
 shape = SubResource("BoxShape3D_c67pv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="C41"]
+[node name="C4" type="MeshInstance3D" parent="C41"]
 mesh = SubResource("BoxMesh_fciaq")
 
 [node name="C42" type="Area3D" parent="." groups=["c4", "düşman"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="C42"]
+[node name="C4_hacim" type="CollisionShape3D" parent="C42"]
 shape = SubResource("BoxShape3D_c67pv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="C42"]
+[node name="C4" type="MeshInstance3D" parent="C42"]
 mesh = SubResource("BoxMesh_fciaq")
 
 [node name="C43" type="Area3D" parent="." groups=["c4", "düşman"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="C43"]
+[node name="C4_hacim" type="CollisionShape3D" parent="C43"]
 shape = SubResource("BoxShape3D_c67pv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="C43"]
+[node name="C4" type="MeshInstance3D" parent="C43"]
 mesh = SubResource("BoxMesh_fciaq")
 
 [node name="C44" type="Area3D" parent="." groups=["c4", "düşman"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, -2)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="C44"]
+[node name="C4_hacim" type="CollisionShape3D" parent="C44"]
 shape = SubResource("BoxShape3D_c67pv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="C44"]
+[node name="C4" type="MeshInstance3D" parent="C44"]
 mesh = SubResource("BoxMesh_fciaq")
 
 [node name="Path3D" type="Path3D" parent="."]
@@ -252,8 +247,9 @@ transform = Transform3D(-0.9999993, 0, -8.742273e-08, 0, 0.99999356, 0, 8.742271
 [node name="DikenDuvar" type="Area3D" parent="Path3D/PathFollow3D" groups=["düşman"]]
 transform = Transform3D(-3.0986748, -0.04452386, 2.5290782, 0.0020485783, 3.9993346, 0.07291735, -2.5294688, 0.057782046, -3.0981362, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Path3D/PathFollow3D/DikenDuvar"]
-shape = SubResource("SphereShape3D_us3vy")
+[node name="Diken_hacim" type="CollisionShape3D" parent="Path3D/PathFollow3D/DikenDuvar"]
+transform = Transform3D(1, -1.4901161e-08, -2.9802322e-08, 9.313226e-10, 1, 0, -2.9802322e-08, 2.8312206e-07, 1, -0.0126104355, 0.062412083, -0.0075092316)
+shape = SubResource("BoxShape3D_5ajjl")
 
 [node name="Sprite3D" type="Sprite3D" parent="Path3D/PathFollow3D/DikenDuvar"]
 texture = ExtResource("39_bcol2")
@@ -263,40 +259,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4655952)
 mass = 0.001
 physics_material_override = SubResource("PhysicsMaterial_5ajjl")
 
-[node name="KutuŞekil" type="CollisionShape3D" parent="Kutu1"]
+[node name="Kutu_hacim" type="CollisionShape3D" parent="Kutu1"]
 shape = SubResource("BoxShape3D_3ifg2")
 
-[node name="KutuDış" type="MeshInstance3D" parent="Kutu1"]
+[node name="Kutu" type="MeshInstance3D" parent="Kutu1"]
 mesh = SubResource("BoxMesh_k3ba6")
 
 [node name="Kutu2" type="RigidBody3D" parent="."]
 physics_material_override = SubResource("PhysicsMaterial_cur5j")
 
-[node name="KutuŞekil" type="CollisionShape3D" parent="Kutu2"]
+[node name="Kutu_hacim" type="CollisionShape3D" parent="Kutu2"]
 shape = SubResource("BoxShape3D_3ifg2")
 
-[node name="KutuDış" type="MeshInstance3D" parent="Kutu2"]
+[node name="Kutu" type="MeshInstance3D" parent="Kutu2"]
 mesh = SubResource("BoxMesh_k3ba6")
 
 [node name="Kutu3" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 physics_material_override = SubResource("PhysicsMaterial_pgqca")
 
-[node name="KutuŞekil" type="CollisionShape3D" parent="Kutu3"]
+[node name="Kutu_hacim" type="CollisionShape3D" parent="Kutu3"]
 shape = SubResource("BoxShape3D_3ifg2")
 
-[node name="KutuDış" type="MeshInstance3D" parent="Kutu3"]
+[node name="Kutu" type="MeshInstance3D" parent="Kutu3"]
 mesh = SubResource("BoxMesh_k3ba6")
 
-[connection signal="area_entered" from="Yenküp/Area3D" to="Yenküp" method="_on_area_3d_area_entered"]
-[connection signal="area_entered" from="GizliYerküp/Area3D" to="GizliYerküp" method="_on_area_3d_area_entered"]
+[connection signal="area_entered" from="Yenküp/Alan" to="Yenküp" method="_on_area_3d_area_entered"]
+[connection signal="area_entered" from="GizliYerküp/Alan" to="GizliYerküp" method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="Pide" to="Pide" method="_on_body_entered"]
-[connection signal="body_entered" from="Pide2" to="Pide2" method="_on_body_entered"]
-[connection signal="body_entered" from="Pide3" to="Pide3" method="_on_body_entered"]
+[connection signal="body_entered" from="Ekmek" to="Ekmek" method="_on_body_entered"]
+[connection signal="body_entered" from="Lahmacun" to="Lahmacun" method="_on_body_entered"]
 [connection signal="body_entered" from="Simit" to="Simit" method="_on_body_entered"]
-[connection signal="body_entered" from="Simit2" to="Simit2" method="_on_body_entered"]
+[connection signal="body_entered" from="Açma" to="Açma" method="_on_body_entered"]
 [connection signal="body_entered" from="Poğaça" to="Poğaça" method="_on_body_entered"]
-[connection signal="body_entered" from="Poğaça2" to="Poğaça2" method="_on_body_entered"]
+[connection signal="body_entered" from="Yağlama" to="Yağlama" method="_on_body_entered"]
 [connection signal="body_entered" from="C41" to="C41" method="_on_body_entered"]
 [connection signal="body_entered" from="C42" to="C42" method="_on_body_entered"]
 [connection signal="body_entered" from="C43" to="C43" method="_on_body_entered"]

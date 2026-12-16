@@ -1,5 +1,5 @@
 extends CharacterBody3D
-var score = -5
+@export var score = 0
 func _physics_process(delta):
 	var direction := (transform.basis * Vector3(Input.get_vector("ui_cancel", "ui_cancel", "ui_up", "ui_down").x, 0, Input.get_vector("ui_cancel", "ui_cancel", "ui_up", "ui_down").y))
 	velocity.y -= 10 * delta
@@ -14,16 +14,16 @@ func _physics_process(delta):
 	move_and_slide()
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("düşman"):
-		process_mode = ProcessMode.PROCESS_MODE_DISABLED
-		$"../Yüzey/Müzik".stop()
-		$"../GizliYerküp".queue_free()
-		self.queue_free()
-		if $"../Kardeş" == null:
-			$"../Yüzey/UI/ÖlüMetin".show()
+		get_tree().paused = true
+		$"../Yüzey/UI/Son".show()
+		if $"../Yemezküp" == null:
+			$"../Yüzey/UI/Son/Son".show()
 		else:
-			$"../Kardeş".queue_free()
-			$"../Yüzey/UI/SonPencere".show()
-			$"../Yüzey/UI/SonPencere/ÜzgünSon".show()
-	elif area.name == "Kardeş":
-		$"../Yüzey/UI/SonPencere".show()
-		$"../Yüzey/UI/SonPencere/MutluSon?".show()
+			$"../Yüzey/UI/Son/ÜzgünSon".show()
+	elif area.is_in_group("yemek"):
+		Yenküp.score +=1
+		area.position = Vector3(randi_range(-50,50), (0), randi_range(-50,50))
+	elif area.name == "Yemezküp":
+		$"../Yüzey/UI/Son".show()
+		$"../Yüzey/UI/Son/MutluSon?".show()
+		get_tree().paused = true

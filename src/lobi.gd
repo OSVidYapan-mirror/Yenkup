@@ -6,16 +6,16 @@ func _ready():
 	conf.load("user://Yenküp.conf")
 	TranslationServer.set_locale(conf.get_value("Arayüz","Çeviri"))
 	if conf.get_value("Arayüz","Müzik") == true:
-		$AyarlarDüğme/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzik.png")
-		$AyarlarDüğme/AyarlarPencere/Müzik.texture_pressed = load("res://assets/Düğme/MüzikBas.png")
+		$Ayarlar/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzik.png")
+		$Ayarlar/AyarlarPencere/Müzik.texture_pressed = load("res://assets/Düğme/MüzikBas.png")
 	else: 
-		$AyarlarDüğme/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzikyok.png")
-		$AyarlarDüğme/AyarlarPencere/Müzik.texture_pressed = load("res://assets/Düğme/MüzikyokBas.png")
+		$Ayarlar/AyarlarPencere/Müzikaç.texture_normal = load("res://assets/Düğme/Müzikyok.png")
+		$Ayarlar/AyarlarPencere/Müzikaç.texture_pressed = load("res://assets/Düğme/MüzikyokBas.png")
 #Oyna
 func _on_oyna_düğme_released():
-	$OynaDüğme/OyunModu.show()
+	$Oyna/OyunModu.show()
 func _on_oyun_modu_close_requested():
-	$"OynaDüğme/OyunModu".hide()
+	$"Oyna/OyunModu".hide()
 func _on_klasik_released():
 	get_tree().change_scene_to_file("res://scene/Yenküp.tscn")
 func _on_kolay_released():
@@ -26,35 +26,35 @@ func _on_orjinal_released():
 	get_tree().change_scene_to_file("res://scene/Yenküp2d.tscn")
 #Öğretici
 func _on_öğretici_düğme_released():
-	$ÖğreticiDüğme/ÖğretenPencere.show()
+	$Öğretici/ÖğreticiPencere.show()
 	if conf.get_value("Arayüz","Çeviri") == "en":
-		$ÖğreticiDüğme/ÖğretenPencere/EN.show()
-		$ÖğreticiDüğme/ÖğretenPencere/EN.play()
+		$Öğretici/ÖğreticiPencere/EN.show()
+		$Öğretici/ÖğreticiPencere/EN.play()
 	else:
-		$ÖğreticiDüğme/ÖğretenPencere/TR.show()
-		$ÖğreticiDüğme/ÖğretenPencere/TR.play()
+		$Öğretici/ÖğreticiPencere/TR.show()
+		$Öğretici/ÖğreticiPencere/TR.play()
 func _on_öğreten_pencere_close_requested():
-	$ÖğreticiDüğme/ÖğretenPencere.hide()
-	$ÖğreticiDüğme/ÖğretenPencere/EN.stop()
-	$ÖğreticiDüğme/ÖğretenPencere/TR.stop()
+	$Öğretici/ÖğreticiPencere.hide()
+	$Öğretici/ÖğreticiPencere/EN.stop()
+	$Öğretici/ÖğreticiPencere/TR.stop()
 #Hikaye
 func _on_hikaye_düğme_released():
-	$HikayeDüğme/HikayePencere.show()
+	$Hikaye/HikayePencere.show()
 func _on_hikaye_pencere_close_requested():
-	$HikayeDüğme/HikayePencere.hide()
-	$HikayeDüğme/HikayePencere/HikayeBaşlat/Hikaye.stop()
-	$HikayeDüğme/HikayePencere/HikayeBaşlat/Hikaye.hide()
+	$Hikaye/HikayePencere.hide()
+	$Hikaye/HikayePencere/HikayeBaşlat/Hikaye.stop()
+	$Hikaye/HikayePencere/HikayeBaşlat/Hikaye.hide()
 func _on_hikaye_başlat_released() -> void:
-	$HikayeDüğme/HikayePencere/HikayeBaşlat/Hikaye.show()
-	$HikayeDüğme/HikayePencere/HikayeBaşlat/Hikaye.play()
+	$Hikaye/HikayePencere/HikayeBaşlat/Hikaye.show()
+	$Hikaye/HikayePencere/HikayeBaşlat/Hikaye.play()
 #Ayarlar
 func _on_ayarlar_düğme_released():
-	$AyarlarDüğme/AyarlarPencere.show()
+	$Ayarlar/AyarlarPencere.show()
 func _on_ayarlar_close_requested():
-	$AyarlarDüğme/AyarlarPencere.hide()
+	$Ayarlar/AyarlarPencere.hide()
 	conf.save("user://Yenküp.conf") 
 func _on_color_picker_color_changed(color: Color) -> void:
-	conf.set_value("Yenküp", "Renk", Color($"AyarlarDüğme/AyarlarPencere/ColorPicker".color)) 
+	conf.set_value("Yenküp", "Renk", Color($"Ayarlar/AyarlarPencere/Yenküprenk".color)) 
 func _on_gündüz_released() -> void:
 	conf.set_value("Gökyüzü","Renk", Color(0.5,0.7,1))
 func _on_akşam_released() -> void:
@@ -65,10 +65,10 @@ func _on_bulutlu_released() -> void:
 	conf.set_value("Gökyüzü","Renk", Color(0.7,0.7,0.7))
 func _on_müzik_released() -> void:
 	if conf.get_value("Arayüz","Müzik") == true:
-		$AyarlarDüğme/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzikyok.png")
+		$Ayarlar/AyarlarPencere/Müzikaç.texture_normal = load("res://assets/Düğme/Müzikyok.png")
 		conf.set_value("Arayüz","Müzik",false)
 	else:
-		$AyarlarDüğme/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzik.png")
+		$Ayarlar/AyarlarPencere/Müzikaç.texture_normal = load("res://assets/Düğme/Müzik.png")
 		conf.set_value("Arayüz","Müzik",true)
 func _on_tr_released() -> void:
 	conf.set_value("Arayüz","Çeviri","tr")
@@ -76,9 +76,9 @@ func _on_en_released() -> void:
 	conf.set_value("Arayüz","Çeviri","en")
 #Atıf
 func _on_atıf_düğme_released():
-	$AtıfDüğme/AtıfPencere.show()
+	$Atıflar/AtıfPencere.show()
 func _on_kredit_pencere_close_requested():
-	$AtıfDüğme/AtıfPencere.hide()
+	$Atıflar/AtıfPencere.hide()
 #Çık
 func _on_çık_düğme_released():
 	conf.save("user://Yenküp.conf")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://b4xg250v6otee"]
+[gd_scene load_steps=30 format=3 uid="uid://b4xg250v6otee"]
 
 [ext_resource type="PackedScene" uid="uid://bn6bqmhm3c7g5" path="res://scene/Birleşik.tscn" id="1_82x7h"]
 [ext_resource type="Script" uid="uid://dmrlu4cdms86s" path="res://src/mainscene2d/main2d.gd" id="1_in46o"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://8ulyfscam0vn" path="res://assets/Görünüm/Yüz.png" id="6_efubw"]
 [ext_resource type="Texture2D" uid="uid://dwjaypsj5r8od" path="res://assets/2B/GizliYerküp.png" id="7_e13tw"]
 [ext_resource type="Script" uid="uid://bqgwwc63ufsvq" path="res://src/mainscene2d/yüz2d.gd" id="7_tp5lk"]
-[ext_resource type="Script" uid="uid://dxasxooeatshk" path="res://src/mainscene2d/pide2d.gd" id="9_tp5lk"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="10_r33x4"]
 [ext_resource type="Texture2D" uid="uid://dbp2cit8ypkwo" path="res://assets/Yemek/Simit.png" id="13_3y7on"]
 [ext_resource type="Script" uid="uid://cchbukqqgjcq0" path="res://src/mainscene2d/gizliyerküp2d.gd" id="14_efubw"]
@@ -202,7 +201,6 @@ texture = ExtResource("2_ic0lq")
 [node name="Pide" type="Area2D" parent="."]
 z_index = 1
 position = Vector2(2500, 1500)
-script = ExtResource("9_tp5lk")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pide"]
 scale = Vector2(1.00987, 1.00318)
@@ -214,7 +212,6 @@ texture = ExtResource("10_r33x4")
 [node name="Pide2" type="Area2D" parent="."]
 z_index = 1
 position = Vector2(2500, 1500)
-script = ExtResource("9_tp5lk")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pide2"]
 scale = Vector2(1.00987, 1.00318)
@@ -226,7 +223,6 @@ texture = ExtResource("10_r33x4")
 [node name="Pide3" type="Area2D" parent="."]
 z_index = 1
 position = Vector2(2500, 1500)
-script = ExtResource("9_tp5lk")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pide3"]
 scale = Vector2(1.00987, 1.00318)
@@ -238,7 +234,6 @@ texture = ExtResource("10_r33x4")
 [node name="Simit" type="Area2D" parent="."]
 z_index = 1
 position = Vector2(2500, 1500)
-script = ExtResource("9_tp5lk")
 
 [node name="Sprite2D" type="Sprite2D" parent="Simit"]
 texture = ExtResource("13_3y7on")
@@ -249,7 +244,6 @@ shape = SubResource("CircleShape2D_tnm7o")
 [node name="Pogaca" type="Area2D" parent="."]
 z_index = 1
 position = Vector2(2500, 1500)
-script = ExtResource("9_tp5lk")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pogaca"]
 scale = Vector2(1.00987, 1.00318)
