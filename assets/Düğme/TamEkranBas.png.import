@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyjn75g3s1fxv"
-path="res://.godot/imported/Bulut.png-7128aa22540d9a5031098113db8c6002.ctex"
+uid="uid://dy7fuqkwpntfs"
+path="res://.godot/imported/TamEkranBas.png-fd410e378a3672c7bb57ee378b3cd913.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Düğme/Bulut.png"
-dest_files=["res://.godot/imported/Bulut.png-7128aa22540d9a5031098113db8c6002.ctex"]
+source_file="res://assets/Düğme/TamEkranBas.png"
+dest_files=["res://.godot/imported/TamEkranBas.png-fd410e378a3672c7bb57ee378b3cd913.ctex"]
 
 [params]
 

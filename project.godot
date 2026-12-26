@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Yenküp"
-config/version="3.0"
+config/version="2026.12.26"
 run/main_scene="uid://bqamiv708ugx7"
 boot_splash/bg_color=Color(0, 0.41960785, 0.02745098, 1)
 config/features=PackedStringArray("26.3", "GL Compatibility", "Redot")
@@ -23,6 +23,7 @@ run/bg_color=Color(0, 0.38039216, 0, 1)
 
 "Yenküp"="*res://src/mainscene/yenküp.gd"
 "Yenküp2d"="*res://src/mainscene2d/yenküp2d.gd"
+"Arayüz"="*res://src/ui.gd"
 
 [display]
 
@@ -97,6 +98,10 @@ locale/translations=PackedStringArray("res://Çeviri/Çeviri.tr.translation", "r
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=0
+textures/decals/filter=0
+textures/light_projectors/filter=0

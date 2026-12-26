@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3 uid="uid://bqamiv708ugx7"]
+[gd_scene load_steps=63 format=3 uid="uid://bqamiv708ugx7"]
 
 [ext_resource type="Script" uid="uid://b5rc8anqb03yj" path="res://src/lobi.gd" id="1_ajweq"]
 [ext_resource type="Texture2D" uid="uid://b6ue3mllrsgfc" path="res://assets/Yenküp.png" id="2_fiu4t"]
@@ -27,8 +27,10 @@
 [ext_resource type="Texture2D" uid="uid://uuynberb1au2" path="res://assets/Lobi/Çık.png" id="17_1jhi3"]
 [ext_resource type="Texture2D" uid="uid://bteuvr3b384up" path="res://assets/Öğretici/TR/TR35.png" id="21_dvn8h"]
 [ext_resource type="Texture2D" uid="uid://coinm8owsjp1j" path="res://assets/Hikaye/Mutlu???.png" id="37_3kp3y"]
+[ext_resource type="Texture2D" uid="uid://ujt087dvl764" path="res://assets/Düğme/Kapat.png" id="38_6muml"]
 [ext_resource type="Texture2D" uid="uid://gkm0r7e1idea" path="res://assets/Düğme/Müzik.png" id="38_c0vbl"]
 [ext_resource type="Texture2D" uid="uid://b8u3jy2epeyaq" path="res://assets/Hikaye/Mutlu.png" id="38_rmba5"]
+[ext_resource type="Texture2D" uid="uid://5s2oxwq6cjpa" path="res://assets/Düğme/Kapatbas.png" id="39_42mtm"]
 [ext_resource type="Texture2D" uid="uid://6fjmrrcfln5h" path="res://assets/Hikaye/Üzgün.png" id="39_a5k10"]
 [ext_resource type="Texture2D" uid="uid://diihobv0fqa06" path="res://assets/Düğme/MüzikBas.png" id="39_o7rge"]
 [ext_resource type="Texture2D" uid="uid://cv5mo8331a3yh" path="res://assets/Düğme/AkşamBas.png" id="40_a5k10"]
@@ -45,14 +47,15 @@
 [ext_resource type="Texture2D" uid="uid://tnv8amensvby" path="res://assets/Düğme/AyBas.png" id="44_c0vbl"]
 [ext_resource type="Texture2D" uid="uid://bc6vyh6lxadcr" path="res://assets/Düğme/Ay.png" id="45_6muml"]
 [ext_resource type="Texture2D" uid="uid://cbux4jbqv1ouh" path="res://assets/Hikaye/Yenküphikayesi/9.png" id="46_5xmjw"]
-[ext_resource type="Texture2D" uid="uid://bx0h11mywgks4" path="res://assets/Düğme/Bulutbas.png" id="46_6imgl"]
-[ext_resource type="Texture2D" uid="uid://cyjn75g3s1fxv" path="res://assets/Düğme/Bulut.png" id="47_nswh2"]
+[ext_resource type="Texture2D" uid="uid://c6cojmaj6462w" path="res://assets/Düğme/Kar.png" id="46_rjwph"]
 [ext_resource type="Texture2D" uid="uid://bds8dbwq5cfgk" path="res://assets/Hikaye/Yenküphikayesi/8.png" id="47_y5d64"]
 [ext_resource type="Texture2D" uid="uid://c8d7ig5jmtbqd" path="res://assets/Düğme/TRBas.png" id="48_6muml"]
 [ext_resource type="Texture2D" uid="uid://u157ciw6u6v5" path="res://assets/Hikaye/Yenküphikayesi/7.png" id="48_qklrg"]
 [ext_resource type="Texture2D" uid="uid://bsg7pf83e523f" path="res://assets/Hikaye/Yenküphikayesi/6.png" id="49_y6uho"]
 [ext_resource type="Texture2D" uid="uid://dac3q0b2nni1e" path="res://assets/Hikaye/Yenküphikayesi/5.png" id="50_5xmjw"]
 [ext_resource type="Texture2D" uid="uid://b5n5xu2dkplgq" path="res://assets/Düğme/UKBas.png" id="50_42mtm"]
+[ext_resource type="Texture2D" uid="uid://cmvo71pgqyiex" path="res://assets/Düğme/TamEkran.png" id="51_c0vbl"]
+[ext_resource type="Texture2D" uid="uid://dy7fuqkwpntfs" path="res://assets/Düğme/TamEkranBas.png" id="52_6imgl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_aymb0"]
 animations = [{
@@ -172,6 +175,7 @@ grow_vertical = 2
 script = ExtResource("1_ajweq")
 
 [node name="Yenküp" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 0
 offset_left = 806.0
 offset_top = 90.0
@@ -193,11 +197,13 @@ vertical_alignment = 1
 
 [node name="Oyna" type="TouchScreenButton" parent="."]
 self_modulate = Color(1, 1, 0, 1)
+texture_filter = 1
 position = Vector2(171, 681)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
 
 [node name="Oyna_png" type="Sprite2D" parent="Oyna"]
+texture_filter = 1
 position = Vector2(112.99999, -75)
 scale = Vector2(0.452, 0.452)
 texture = ExtResource("8_ll65y")
@@ -223,9 +229,12 @@ oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(1000, 500)
 visible = false
+theme_override_icons/close = ExtResource("38_6muml")
+theme_override_icons/close_pressed = ExtResource("39_42mtm")
 
 [node name="Sıradan" type="TouchScreenButton" parent="Oyna/OyunModu"]
 self_modulate = Color(1, 1, 0, 1)
+texture_filter = 1
 position = Vector2(5, 399)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
@@ -252,6 +261,7 @@ texture = ExtResource("8_ll65y")
 
 [node name="Kolay" type="TouchScreenButton" parent="Oyna/OyunModu"]
 self_modulate = Color(0, 1, 1, 1)
+texture_filter = 1
 position = Vector2(255, 400)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
@@ -278,6 +288,7 @@ text = "Kolay"
 
 [node name="Hikaye" type="TouchScreenButton" parent="Oyna/OyunModu"]
 self_modulate = Color(0.40784314, 0, 1, 1)
+texture_filter = 1
 position = Vector2(506, 399)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
@@ -304,6 +315,7 @@ text = "Hikaye Modu"
 
 [node name="2B" type="TouchScreenButton" parent="Oyna/OyunModu"]
 self_modulate = Color(0.09019608, 1, 0, 1)
+texture_filter = 1
 position = Vector2(756, 399)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
@@ -344,12 +356,14 @@ text = "Oyun modunu seç…"
 
 [node name="Öğretici" type="TouchScreenButton" parent="."]
 self_modulate = Color(1, 0.5058824, 0, 1)
+texture_filter = 1
 position = Vector2(422, 681)
 scale = Vector2(0.976, 1)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
 
 [node name="Öğretici_png" type="Sprite2D" parent="Öğretici"]
+texture_filter = 1
 position = Vector2(113.217224, -75)
 scale = Vector2(0.452, 0.452)
 texture = ExtResource("5_6m5or")
@@ -374,6 +388,8 @@ oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(1120, 650)
 visible = false
+theme_override_icons/close = ExtResource("38_6muml")
+theme_override_icons/close_pressed = ExtResource("39_42mtm")
 
 [node name="EN" type="AnimatedSprite2D" parent="Öğretici/ÖğreticiPencere"]
 visible = false
@@ -391,11 +407,13 @@ sprite_frames = SubResource("SpriteFrames_ogn0d")
 
 [node name="Hikaye" type="TouchScreenButton" parent="."]
 self_modulate = Color(0.01811757, 0.7245798, 0.8590119, 1)
+texture_filter = 1
 position = Vector2(666, 681)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
 
 [node name="Hikaye" type="Sprite2D" parent="Hikaye"]
+texture_filter = 1
 position = Vector2(115, -76)
 scale = Vector2(0.452, 0.452)
 texture = ExtResource("7_c3ik2")
@@ -420,6 +438,8 @@ oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(1000, 600)
 visible = false
+theme_override_icons/close = ExtResource("38_6muml")
+theme_override_icons/close_pressed = ExtResource("39_42mtm")
 
 [node name="Duvarkağıdı" type="WorldEnvironment" parent="Hikaye/HikayePencere"]
 environment = SubResource("Environment_rmba5")
@@ -501,11 +521,13 @@ sprite_frames = SubResource("SpriteFrames_u4fnd")
 
 [node name="Ayarlar" type="TouchScreenButton" parent="."]
 self_modulate = Color(0.5106012, 0.5106013, 0.5106012, 1)
+texture_filter = 1
 position = Vector2(919, 681)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
 
 [node name="Ayarlar_png" type="Sprite2D" parent="Ayarlar"]
+texture_filter = 1
 position = Vector2(113, -82.5)
 scale = Vector2(0.452, 0.452)
 texture = ExtResource("13_lwtly")
@@ -530,6 +552,8 @@ oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(1000, 600)
 visible = false
+theme_override_icons/close = ExtResource("38_6muml")
+theme_override_icons/close_pressed = ExtResource("39_42mtm")
 
 [node name="Duvarkağıdı" type="WorldEnvironment" parent="Ayarlar/AyarlarPencere"]
 environment = SubResource("Environment_rmba5")
@@ -574,18 +598,23 @@ texture_pressed = ExtResource("44_c0vbl")
 
 [node name="Bulutlu" type="TouchScreenButton" parent="Ayarlar/AyarlarPencere"]
 position = Vector2(723.9999, 101.99997)
-texture_normal = ExtResource("47_nswh2")
-texture_pressed = ExtResource("46_6imgl")
+texture_normal = ExtResource("46_rjwph")
+texture_pressed = ExtResource("46_rjwph")
 
 [node name="TR" type="TouchScreenButton" parent="Ayarlar/AyarlarPencere"]
-position = Vector2(424, 351)
+position = Vector2(424, 340)
 texture_normal = ExtResource("42_rmba5")
 texture_pressed = ExtResource("48_6muml")
 
 [node name="EN" type="TouchScreenButton" parent="Ayarlar/AyarlarPencere"]
-position = Vector2(525, 351)
+position = Vector2(525, 341)
 texture_normal = ExtResource("43_a5k10")
 texture_pressed = ExtResource("50_42mtm")
+
+[node name="TamEkran" type="TouchScreenButton" parent="Ayarlar/AyarlarPencere"]
+position = Vector2(421, 453)
+texture_normal = ExtResource("51_c0vbl")
+texture_pressed = ExtResource("52_6imgl")
 
 [node name="Renk" type="Label" parent="Ayarlar/AyarlarPencere"]
 offset_left = 6.0
@@ -622,19 +651,21 @@ text = "Dil:"
 
 [node name="Uyarı!" type="Label" parent="Ayarlar/AyarlarPencere"]
 offset_left = 19.0
-offset_top = 499.0
+offset_top = 567.0
 offset_right = 978.0
-offset_bottom = 520.0
-text = "NOT: Kaydetmek için pencereyi kapatın ayrıca dil değişimi için yeniden başlatma gerekiyor."
+offset_bottom = 588.0
+text = "NOT: Kaydetmek için pencereyi kapat, ayrıca dil değişimi için yeniden başlatma gerekiyor."
 
 [node name="Atıflar" type="TouchScreenButton" parent="."]
 self_modulate = Color(0.4117647, 0, 1, 1)
+texture_filter = 1
 position = Vector2(1169, 681.99994)
 scale = Vector2(0.98, 0.99)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
 
 [node name="Atıflar_png" type="Sprite2D" parent="Atıflar"]
+texture_filter = 1
 position = Vector2(113.26526, -84.34338)
 scale = Vector2(0.452, 0.452)
 texture = ExtResource("16_jt2kh")
@@ -661,6 +692,8 @@ initial_position = 1
 size = Vector2i(1500, 800)
 visible = false
 unresizable = true
+theme_override_icons/close = ExtResource("38_6muml")
+theme_override_icons/close_pressed = ExtResource("39_42mtm")
 
 [node name="Duvarkağıdı" type="WorldEnvironment" parent="Atıflar/AtıfPencere"]
 environment = SubResource("Environment_rmba5")
@@ -677,36 +710,37 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 25
 text = "THIS LIST IS NOT EXHAUSTIVE FULL COPYRIGHT NOTICES INCLUING LICENSE COPIES CAN BE FOUND AT;
-https://codeberg.org/OSVidYapan/Yenkup/src/branch/main/LICENSE
+https://github.com/OSVidYapan-mirror/Yenkup/src/branch/main/LICENSE
 __________________________
 Creator:OSVidYapan
 My Channel:https://www.youtube.com/@OSVidYapan
 ___________________________________________________
 The game license:
 CC0 with additional grants including a patent grant
-______________________________________________________
+____________________________________
 Font
 YerPixel - OSVidYapan | Unlicenses
-______________________________________________________
+___________________________________
 Game engine;
   
 Copyright (c) 2014-present the Redot
  community, modified from an original work by Godot Engine contributors.
 Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
-____________________________________________________
+________________________________
 License links;
-https://github.com/openjdk/jdk?tab=GPL-2.0-1-ov-file
 https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
 redotengine.org/license "
 horizontal_alignment = 1
 
 [node name="Çık" type="TouchScreenButton" parent="."]
 self_modulate = Color(1, 0, 0, 1)
+texture_filter = 1
 position = Vector2(1414, 681)
 texture_normal = ExtResource("5_ybqen")
 texture_pressed = ExtResource("4_o7rge")
 
 [node name="Çık_png" type="Sprite2D" parent="Çık"]
+texture_filter = 1
 position = Vector2(113, -82)
 scale = Vector2(0.452, 0.452)
 texture = ExtResource("17_1jhi3")
@@ -747,6 +781,7 @@ text = "Çık"
 [connection signal="released" from="Ayarlar/AyarlarPencere/Bulutlu" to="." method="_on_bulutlu_released"]
 [connection signal="released" from="Ayarlar/AyarlarPencere/TR" to="." method="_on_tr_released"]
 [connection signal="released" from="Ayarlar/AyarlarPencere/EN" to="." method="_on_en_released"]
+[connection signal="released" from="Ayarlar/AyarlarPencere/TamEkran" to="." method="_on_tam_ekran_released"]
 [connection signal="released" from="Atıflar" to="." method="_on_atıf_düğme_released"]
 [connection signal="close_requested" from="Atıflar/AtıfPencere" to="." method="_on_kredit_pencere_close_requested"]
 [connection signal="released" from="Çık" to="." method="_on_çık_düğme_released"]

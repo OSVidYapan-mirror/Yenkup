@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3 uid="uid://bn6bqmhm3c7g5"]
+[gd_scene load_steps=67 format=3 uid="uid://bn6bqmhm3c7g5"]
 
 [ext_resource type="Texture2D" uid="uid://crpt2ludp7d8y" path="res://assets/Görünüm/Çim.png" id="1_2w4jd"]
 [ext_resource type="Script" uid="uid://dkdxy3r50pray" path="res://src/ui.gd" id="1_ajxsv"]
@@ -17,10 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://don568q25yttl" path="res://assets/Düğme/Yinele.png" id="12_frfis"]
 [ext_resource type="Texture2D" uid="uid://bpq6ldhnff3jr" path="res://assets/Düğme/GeriBas.png" id="13_8ecnp"]
 [ext_resource type="Texture2D" uid="uid://b87kw8ydyrccb" path="res://assets/Düğme/Sağ.png" id="13_frfis"]
+[ext_resource type="Texture2D" uid="uid://dymyi25lrttj2" path="res://assets/Düğme/Menü.png" id="14_wcd63"]
 [ext_resource type="Texture2D" uid="uid://dp8nccalfxlho" path="res://assets/Düğme/EvBas.png" id="15_bup8t"]
 [ext_resource type="Texture2D" uid="uid://dpfyfvyvsouxk" path="res://assets/Düğme/Zıpla.png" id="15_sn4hj"]
+[ext_resource type="Texture2D" uid="uid://cuuaxagebbl78" path="res://assets/Düğme/Menübas.png" id="15_tynd6"]
+[ext_resource type="Texture2D" uid="uid://ujt087dvl764" path="res://assets/Düğme/Kapat.png" id="16_ei808"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="16_xnekm"]
 [ext_resource type="Texture2D" uid="uid://c83s850jx5ecy" path="res://assets/Düğme/YineleBas.png" id="17_8f1an"]
+[ext_resource type="Texture2D" uid="uid://5s2oxwq6cjpa" path="res://assets/Düğme/Kapatbas.png" id="17_ttvqf"]
 [ext_resource type="Texture2D" uid="uid://ct14ohflyehka" path="res://assets/Düğme/ZıplaBas.png" id="18_3wmdk"]
 [ext_resource type="Texture2D" uid="uid://coinm8owsjp1j" path="res://assets/Hikaye/Mutlu???.png" id="18_4wvqa"]
 [ext_resource type="Texture2D" uid="uid://b8u3jy2epeyaq" path="res://assets/Hikaye/Mutlu.png" id="19_21vk2"]
@@ -44,16 +48,13 @@ ambient_light_source = 1
 [sub_resource type="BoxShape3D" id="BoxShape3D_2w4jd"]
 size = Vector3(1, 0.038101196, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_2w4jd"]
-size = Vector3(1, 0.05, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w7vup"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wvqa"]
-albedo_color = Color(8.1822276e-07, 0.26762047, 0.05618368, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ei808"]
+albedo_color = Color(0, 0.45882353, 0, 1)
 albedo_texture = ExtResource("1_2w4jd")
-metallic_specular = 0.0
-roughness_texture = SubResource("AtlasTexture_w7vup")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ttvqf"]
+material = SubResource("StandardMaterial3D_ei808")
+size = Vector3(1, 0.05, 1)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_m1nag"]
 height = 2.1914063
@@ -170,15 +171,14 @@ shadow_enabled = true
 shadow_opacity = 0.2
 shadow_blur = 0.429
 
-[node name="Yüzey_alan" type="CollisionShape3D" parent="."]
+[node name="Yüzey_hacim" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.007329643, 0)
 shape = SubResource("BoxShape3D_2w4jd")
 
 [node name="Yüzey" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0.00047689438, 6.540299e-05, 0.0006946945)
-mesh = SubResource("BoxMesh_2w4jd")
-skeleton = NodePath("../..")
-surface_material_override/0 = SubResource("StandardMaterial3D_4wvqa")
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_ttvqf")
+skeleton = NodePath("../Tahta")
 
 [node name="Ağaç1" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0.05, 0)
@@ -251,23 +251,23 @@ mesh = SubResource("TorusMesh_go7du")
 skeleton = NodePath("../Tahta")
 
 [node name="Çiçek1" type="Sprite3D" parent="."]
-transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, -0.010513992, 0.4951, -0.2595851)
+transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, -0.011, 0.03, -0.26)
 texture = ExtResource("3_d0gjl")
 
 [node name="Çiçek2" type="Sprite3D" parent="."]
-transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, -0.3747049, 0.4955999, 0.30495432)
+transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, -0.375, 0.030093705, 0.305)
 texture = ExtResource("4_h4m8o")
 
 [node name="Çiçek3" type="Sprite3D" parent="."]
-transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, 0.1636615, 0.49575937, 0.23452483)
+transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, 0.164, 0.03, 0.235)
 texture = ExtResource("5_uvjy0")
 
 [node name="Çiçek4" type="Sprite3D" parent="."]
-transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, 0.30469126, 0.49663928, -0.25797367)
+transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, 0.305, 0.03, -0.258)
 texture = ExtResource("6_frfis")
 
 [node name="Çiçek5" type="Sprite3D" parent="."]
-transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, -0.14258884, 0.4951, 0.4321319)
+transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, 0.001, 0, -0.001, -4.371139e-11, -0.143, 0.03, 0.432)
 texture = ExtResource("7_jstdd")
 
 [node name="Sınır1" type="CollisionShape3D" parent="." groups=["sınır"]]
@@ -295,13 +295,14 @@ script = ExtResource("1_ajxsv")
 
 [node name="Pide" type="TextureRect" parent="UI"]
 z_index = 2
+texture_filter = 1
 offset_right = 64.0
 offset_bottom = 64.0
 scale = Vector2(3, 3)
 texture = ExtResource("16_xnekm")
 stretch_mode = 2
 
-[node name="Skor" type="Label" parent="UI"]
+[node name="Puan" type="Label" parent="UI"]
 offset_left = 176.0
 offset_top = 41.0
 offset_right = 303.0
@@ -310,12 +311,14 @@ theme_override_font_sizes/font_size = 100
 text = "-5"
 
 [node name="İleri" type="TouchScreenButton" parent="UI"]
+texture_filter = 1
 position = Vector2(1, 938)
 texture_normal = ExtResource("7_ddl4y")
 texture_pressed = ExtResource("11_kc8c3")
 action = "ui_up"
 
 [node name="Geri" type="TouchScreenButton" parent="UI"]
+texture_filter = 1
 position = Vector2(1, 1069)
 texture_normal = ExtResource("9_11w1s")
 texture_pressed = ExtResource("13_8ecnp")
@@ -331,34 +334,97 @@ anchor_bottom = 0.5
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Ev" type="TouchScreenButton" parent="UI/Kontroller"]
+[node name="Menü" type="TouchScreenButton" parent="UI/Kontroller"]
+texture_filter = 1
 position = Vector2(-131, -600)
+texture_normal = ExtResource("14_wcd63")
+texture_pressed = ExtResource("15_tynd6")
+
+[node name="Menü" type="Window" parent="UI/Kontroller/Menü"]
+oversampling_override = 1.0
+mode = 3
+initial_position = 1
+size = Vector2i(700, 400)
+visible = false
+theme_override_icons/close = ExtResource("16_ei808")
+theme_override_icons/close_pressed = ExtResource("17_ttvqf")
+
+[node name="Ara" type="Label" parent="UI/Kontroller/Menü/Menü"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -279.5
+offset_right = 279.5
+offset_bottom = 43.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "Oyun durduruldu.
+Oyuna devam etmek için bu pencereyi kapat."
+horizontal_alignment = 1
+
+[node name="Ev" type="TouchScreenButton" parent="UI/Kontroller/Menü/Menü"]
+process_mode = 3
+position = Vector2(359, 244)
 texture_normal = ExtResource("10_h4m8o")
 texture_pressed = ExtResource("15_bup8t")
 
-[node name="Yinele" type="TouchScreenButton" parent="UI/Kontroller"]
-position = Vector2(-262, -600)
+[node name="Ev" type="Label" parent="UI/Kontroller/Menü/Menü/Ev"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = 11.0
+offset_right = 58.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Menüye Dön"
+
+[node name="Yinele" type="TouchScreenButton" parent="UI/Kontroller/Menü/Menü"]
+process_mode = 3
+position = Vector2(215, 244)
 texture_normal = ExtResource("12_frfis")
 texture_pressed = ExtResource("17_8f1an")
 
+[node name="Yinele" type="Label" parent="UI/Kontroller/Menü/Menü/Yinele"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.5
+offset_top = 11.0
+offset_right = 71.5
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "Yeniden Başlat"
+
 [node name="KameraDüğme" type="TouchScreenButton" parent="UI/Kontroller"]
-position = Vector2(-394, -600)
+texture_filter = 1
+position = Vector2(-257, -600)
 texture_normal = ExtResource("5_qvbwn")
 texture_pressed = ExtResource("19_wcd63")
 
 [node name="Zıpla" type="TouchScreenButton" parent="UI/Kontroller"]
+texture_filter = 1
 position = Vector2(-265, 469)
 texture_normal = ExtResource("15_sn4hj")
 texture_pressed = ExtResource("18_3wmdk")
 action = "ui_jump"
 
 [node name="Sol" type="TouchScreenButton" parent="UI/Kontroller"]
+texture_filter = 1
 position = Vector2(-397, 469)
 texture_normal = ExtResource("11_h4m8o")
 texture_pressed = ExtResource("23_wcd63")
 action = "rotate_left"
 
 [node name="Sağ" type="TouchScreenButton" parent="UI/Kontroller"]
+texture_filter = 1
 position = Vector2(-133, 469)
 texture_normal = ExtResource("13_frfis")
 texture_pressed = ExtResource("25_tynd6")
@@ -366,9 +432,57 @@ action = "rotate_right"
 
 [node name="Son" type="Window" parent="UI"]
 oversampling_override = 1.0
+mode = 2
 initial_position = 1
-size = Vector2i(1800, 1150)
+size = Vector2i(1800, 1200)
 visible = false
+unresizable = true
+borderless = true
+content_scale_aspect = 4
+
+[node name="Ev" type="TouchScreenButton" parent="UI/Son"]
+process_mode = 3
+z_index = 1
+position = Vector2(1060, 934)
+texture_normal = ExtResource("10_h4m8o")
+texture_pressed = ExtResource("15_bup8t")
+
+[node name="Ev" type="Label" parent="UI/Son/Ev"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = 11.0
+offset_right = 58.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "Menüye Dön"
+
+[node name="Yinele" type="TouchScreenButton" parent="UI/Son"]
+process_mode = 3
+z_index = 1
+position = Vector2(723, 934)
+texture_normal = ExtResource("12_frfis")
+texture_pressed = ExtResource("17_8f1an")
+
+[node name="Yinele" type="Label" parent="UI/Son/Yinele"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.5
+offset_top = 11.0
+offset_right = 71.5
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 25
+text = "Yeniden Başlat"
 
 [node name="Son" type="TextureRect" parent="UI/Son"]
 visible = false
@@ -402,11 +516,8 @@ visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1300.0
-offset_bottom = -850.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3.5, 3.5)
 texture = ExtResource("20_mijv8")
 
 [node name="RekorSon" type="TextureRect" parent="UI/Son"]
@@ -414,18 +525,19 @@ visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1300.0
-offset_bottom = -850.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3.5, 3.5)
 texture = ExtResource("21_1bld7")
+expand_mode = 2
 
 [node name="Müzik" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("31_wcd63")
 autoplay = true
 
-[connection signal="released" from="UI/Kontroller/Ev" to="UI" method="_on_ev_düğme_released"]
-[connection signal="released" from="UI/Kontroller/Yinele" to="UI" method="_on_yinele_düğme_released"]
+[connection signal="released" from="UI/Kontroller/Menü" to="UI" method="_on_menü_düğme_released"]
+[connection signal="close_requested" from="UI/Kontroller/Menü/Menü" to="UI" method="_on_menü_close_requested"]
+[connection signal="released" from="UI/Kontroller/Menü/Menü/Ev" to="UI" method="_on_ev_released"]
+[connection signal="released" from="UI/Kontroller/Menü/Menü/Yinele" to="UI" method="_on_yinele_düğme_released"]
 [connection signal="released" from="UI/Kontroller/KameraDüğme" to="UI" method="_on_kamera_düğme_released"]
-[connection signal="close_requested" from="UI/Son" to="UI" method="_on_son_pencere_close_requested"]
+[connection signal="released" from="UI/Son/Ev" to="UI" method="_on_ev2_released"]
+[connection signal="released" from="UI/Son/Yinele" to="UI" method="_on_yinele2_released"]

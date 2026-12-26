@@ -44,6 +44,8 @@ radius = 0.32617038
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8omi5"]
 albedo_texture = ExtResource("35_oftdb")
 roughness = 0.0
+detail_blend_mode = 1
+detail_albedo = ExtResource("35_oftdb")
 
 [sub_resource type="BoxMesh" id="BoxMesh_fciaq"]
 material = SubResource("StandardMaterial3D_8omi5")

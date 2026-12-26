@@ -1,7 +1,8 @@
-[gd_scene load_steps=30 format=3 uid="uid://b4xg250v6otee"]
+[gd_scene load_steps=32 format=3 uid="uid://b4xg250v6otee"]
 
 [ext_resource type="PackedScene" uid="uid://bn6bqmhm3c7g5" path="res://scene/Birleşik.tscn" id="1_82x7h"]
 [ext_resource type="Script" uid="uid://dmrlu4cdms86s" path="res://src/mainscene2d/main2d.gd" id="1_in46o"]
+[ext_resource type="Texture2D" uid="uid://crpt2ludp7d8y" path="res://assets/Görünüm/Çim.png" id="1_tp5lk"]
 [ext_resource type="Script" uid="uid://tkp1qupkewsd" path="res://src/mainscene2d/yenküp2d.gd" id="2_efubw"]
 [ext_resource type="Texture2D" uid="uid://d8lvemfyvjtu" path="res://assets/Görünüm/C4.png" id="2_ic0lq"]
 [ext_resource type="Texture2D" uid="uid://cet6r615byrxo" path="res://assets/2B/Ağaç.png" id="3_tp5lk"]
@@ -9,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dwjaypsj5r8od" path="res://assets/2B/GizliYerküp.png" id="7_e13tw"]
 [ext_resource type="Script" uid="uid://bqgwwc63ufsvq" path="res://src/mainscene2d/yüz2d.gd" id="7_tp5lk"]
 [ext_resource type="Texture2D" uid="uid://do3j6r5xmgil6" path="res://assets/Yemek/Pide.png" id="10_r33x4"]
+[ext_resource type="Texture2D" uid="uid://dqcjlosfbuotv" path="res://assets/Yemek/Ekmek.png" id="11_in46o"]
+[ext_resource type="Texture2D" uid="uid://bevbqp85yjvl2" path="res://assets/Yemek/Lahmacun.png" id="12_tp5lk"]
 [ext_resource type="Texture2D" uid="uid://dbp2cit8ypkwo" path="res://assets/Yemek/Simit.png" id="13_3y7on"]
 [ext_resource type="Script" uid="uid://cchbukqqgjcq0" path="res://src/mainscene2d/gizliyerküp2d.gd" id="14_efubw"]
 [ext_resource type="Texture2D" uid="uid://11i6jbvv8b5j" path="res://assets/Yemek/Pogaca.png" id="14_tnm7o"]
@@ -19,11 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://b0hp2bpeu8cfc" path="res://assets/Diken.png" id="19_76ecl"]
 [ext_resource type="Texture2D" uid="uid://dxfbgn6glgoau" path="res://assets/2B/Çiçek/Çiçek5.png" id="19_mlftw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_efubw"]
-size = Vector2(5104, 88)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_in46o"]
-size = Vector2(68, 3398)
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mlftw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_76ecl"]
 size = Vector2(80.25, 80.5)
@@ -54,74 +53,69 @@ radius = 43.1856
 [sub_resource type="CircleShape2D" id="CircleShape2D_6us46"]
 radius = 40.05
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="TextureRect"]
+self_modulate = Color(0, 0.41568628, 0, 1)
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3200.0
+offset_bottom = 1800.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tp5lk")
 script = ExtResource("1_in46o")
 
 [node name="Yüzey" parent="." instance=ExtResource("1_82x7h")]
 
-[node name="TuglaDuvar" type="StaticBody2D" parent="."]
+[node name="TuğlaDuvar" type="StaticBody2D" parent="."]
 z_index = 1
+physics_material_override = SubResource("PhysicsMaterial_mlftw")
 
-[node name="Sınır1" type="CollisionShape2D" parent="TuglaDuvar"]
-position = Vector2(2553, 3310)
-shape = SubResource("RectangleShape2D_efubw")
-debug_color = Color(1, 0, 0, 0.54509807)
-
-[node name="Sınır2" type="CollisionShape2D" parent="TuglaDuvar"]
-position = Vector2(2553, 0)
-shape = SubResource("RectangleShape2D_efubw")
-debug_color = Color(1, 0, 0, 0.54509807)
-
-[node name="Sınır3" type="CollisionShape2D" parent="TuglaDuvar"]
-position = Vector2(5139, 1654)
-shape = SubResource("RectangleShape2D_in46o")
-debug_color = Color(0.7738557, 7.70092e-07, 5.7756904e-07, 0.7294118)
-
-[node name="Sınır4" type="CollisionShape2D" parent="TuglaDuvar"]
-position = Vector2(-33, 1655)
-shape = SubResource("RectangleShape2D_in46o")
-debug_color = Color(0.6322254, 1.9492954e-06, 3.3691526e-07, 0.7294118)
-
-[node name="Ağaç" type="CollisionShape2D" parent="TuglaDuvar"]
+[node name="Ağaç" type="CollisionShape2D" parent="TuğlaDuvar"]
 position = Vector2(2500, 1000)
 shape = SubResource("RectangleShape2D_76ecl")
 
-[node name="Agac" type="Sprite2D" parent="TuglaDuvar/Ağaç"]
+[node name="Ağaç" type="Sprite2D" parent="TuğlaDuvar/Ağaç"]
 z_index = 1
+texture_filter = 1
 position = Vector2(0, -260)
 texture = ExtResource("3_tp5lk")
 
-[node name="Ağaç2" type="CollisionShape2D" parent="TuglaDuvar"]
+[node name="Ağaç2" type="CollisionShape2D" parent="TuğlaDuvar"]
+texture_filter = 1
 position = Vector2(2491.875, 1000)
 shape = SubResource("RectangleShape2D_76ecl")
 
-[node name="Agac2" type="Sprite2D" parent="TuglaDuvar/Ağaç2"]
+[node name="Ağaç" type="Sprite2D" parent="TuğlaDuvar/Ağaç2"]
 z_index = 1
 position = Vector2(0, -260)
 texture = ExtResource("3_tp5lk")
 
-[node name="Ağaç3" type="CollisionShape2D" parent="TuglaDuvar"]
+[node name="Ağaç3" type="CollisionShape2D" parent="TuğlaDuvar"]
+texture_filter = 1
 position = Vector2(2500, 1000)
 shape = SubResource("RectangleShape2D_76ecl")
 
-[node name="Agac3" type="Sprite2D" parent="TuglaDuvar/Ağaç3"]
+[node name="Ağaç" type="Sprite2D" parent="TuğlaDuvar/Ağaç3"]
 z_index = 1
 position = Vector2(0, -260)
 texture = ExtResource("3_tp5lk")
 
 [node name="Yenküp" type="CharacterBody2D" parent="."]
+z_index = 1
 position = Vector2(2500, 1500)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("2_efubw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Yenküp"]
+[node name="Yenküp_alan" type="CollisionShape2D" parent="Yenküp"]
 z_index = 1
 position = Vector2(0, 0.33337402)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_4cmfj")
 debug_color = Color(0.98229, 0, 0.363517, 0.42)
 
-[node name="Renk" type="ColorRect" parent="Yenküp"]
+[node name="Yenküp" type="ColorRect" parent="Yenküp"]
 offset_left = -32.0
 offset_top = -32.0
 offset_right = 32.0
@@ -149,19 +143,19 @@ z_index = 1
 position = Vector2(2500, 2000)
 script = ExtResource("14_efubw")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="GizliYerküp"]
+[node name="GizliYerküp_alan" type="CollisionShape2D" parent="GizliYerküp"]
 z_index = 1
 position = Vector2(-0.5, 1)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_4cmfj")
 
-[node name="Sprite2D" type="Sprite2D" parent="GizliYerküp"]
+[node name="GizliYerküp" type="Sprite2D" parent="GizliYerküp"]
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("7_e13tw")
 
-[node name="Area2D" type="Area2D" parent="GizliYerküp" groups=["düşman"]]
+[node name="Alan" type="Area2D" parent="GizliYerküp" groups=["düşman"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GizliYerküp/Area2D"]
+[node name="Alan" type="CollisionShape2D" parent="GizliYerküp/Alan"]
 shape = SubResource("RectangleShape2D_qlg4q")
 debug_color = Color(0.964932, 9.62615e-08, 0.489773, 0.42)
 
@@ -198,40 +192,46 @@ shape = SubResource("RectangleShape2D_5h24j")
 modulate = Color(0, 0.33333334, 0, 1)
 texture = ExtResource("2_ic0lq")
 
-[node name="Pide" type="Area2D" parent="."]
+[node name="Pide" type="Area2D" parent="." groups=["yemek"]]
 z_index = 1
 position = Vector2(2500, 1500)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pide"]
+z_index = 1
 scale = Vector2(1.00987, 1.00318)
 polygon = PackedVector2Array(-23, -31, -17, -31, -10, -29, 18, -5, 25, 5, 25, 15, 20, 28, 4, 28, -11, 22, -25, 9, -32, -3, -32, -23, -27, -31)
 
 [node name="Sprite2D" type="Sprite2D" parent="Pide"]
 texture = ExtResource("10_r33x4")
 
-[node name="Pide2" type="Area2D" parent="."]
+[node name="Ekmek" type="Area2D" parent="." groups=["yemek"]]
 z_index = 1
 position = Vector2(2500, 1500)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pide2"]
-scale = Vector2(1.00987, 1.00318)
-polygon = PackedVector2Array(-23, -31, -17, -31, -10, -29, 18, -5, 25, 5, 25, 15, 20, 28, 4, 28, -11, 22, -25, 9, -32, -3, -32, -23, -27, -31)
-
-[node name="Sprite2D" type="Sprite2D" parent="Pide2"]
-texture = ExtResource("10_r33x4")
-
-[node name="Pide3" type="Area2D" parent="."]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ekmek"]
 z_index = 1
-position = Vector2(2500, 1500)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pide3"]
 scale = Vector2(1.00987, 1.00318)
-polygon = PackedVector2Array(-23, -31, -17, -31, -10, -29, 18, -5, 25, 5, 25, 15, 20, 28, 4, 28, -11, 22, -25, 9, -32, -3, -32, -23, -27, -31)
+polygon = PackedVector2Array(-21.784912, -21.930176, -7.921875, -30.901733, 8.912109, -31.89856, 23.76538, -24.920654, 34.65796, -7.9746094, 34.65796, 4.984253, 26.736084, 22.927124, 8.912109, 31.89856, -2.9707031, 31.89856, -9.902344, 28.908081, -21.784912, 19.936646, -28.716553, 6.9779053, -28.716553, -9.968262)
 
-[node name="Sprite2D" type="Sprite2D" parent="Pide3"]
-texture = ExtResource("10_r33x4")
+[node name="Sprite2D" type="Sprite2D" parent="Ekmek"]
+position = Vector2(3, 0)
+texture = ExtResource("11_in46o")
 
-[node name="Simit" type="Area2D" parent="."]
+[node name="Lahmacun" type="Area2D" parent="." groups=["yemek"]]
+z_index = 1
+position = Vector2(25600, 1500)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Lahmacun"]
+z_index = 1
+texture_filter = 1
+scale = Vector2(1.00987, 1.00318)
+polygon = PackedVector2Array(-12.872803, -28.908081, -5.941162, -31.89856, 5.9414063, -31.89856, 22.77539, -23.923828, 31.687256, -8.971436, 31.687256, 4.984253, 24.75586, 20.933472, 5.9414063, 31.89856, -5.941162, 31.89856, -22.775146, 22.927124, -31.687256, 5.981079, -31.687256, -6.977783, -23.76538, -21.930176)
+
+[node name="Sprite2D" type="Sprite2D" parent="Lahmacun"]
+texture_filter = 1
+texture = ExtResource("12_tp5lk")
+
+[node name="Simit" type="Area2D" parent="." groups=["yemek"]]
 z_index = 1
 position = Vector2(2500, 1500)
 
@@ -241,15 +241,17 @@ texture = ExtResource("13_3y7on")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Simit"]
 shape = SubResource("CircleShape2D_tnm7o")
 
-[node name="Pogaca" type="Area2D" parent="."]
+[node name="Pogaca" type="Area2D" parent="." groups=["yemek"]]
 z_index = 1
 position = Vector2(2500, 1500)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pogaca"]
+z_index = 1
 scale = Vector2(1.00987, 1.00318)
-polygon = PackedVector2Array(-7.5105, -6.83301, 12.2941, -5.83618, 16.255, -0.852051, 16.255, 4.13214, 7.34302, 10.1131, -6.52026, 9.11627, -16.4225, 2.13849, -16.4225, -0.852051)
+polygon = PackedVector2Array(-14.853516, -12.95874, 8.912109, -12.95874, 23.76538, -10.965088, 27.726318, -6.977783, 31.687256, -0.9968262, 32.67749, 2.9904785, 32.67749, 20.933472, 22.775146, 23.92395, 15.843506, 25.917603, -9.902344, 25.917603, -16.833984, 24.920776, -19.804443, 23.92395, -21.784912, 22.927124, -26.736084, 19.936646, -30.697021, 14.952515, -30.697021, 0.9968262, -29.706787, -2.9904785, -24.755615, -8.971436, -20.794678, -10.965088)
 
 [node name="Sprite2D" type="Sprite2D" parent="Pogaca"]
+texture_filter = 1
 texture = ExtResource("14_tnm7o")
 
 [node name="Path2D" type="Path2D" parent="."]
@@ -267,6 +269,7 @@ scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_oftdb")
 
 [node name="Sprite2D" type="Sprite2D" parent="Path2D/PathFollow2D/DuvarDiken"]
+texture_filter = 1
 position = Vector2(1.00403, -0.995951)
 scale = Vector2(1.53172, 1.53645)
 texture = ExtResource("19_76ecl")
@@ -284,34 +287,29 @@ scale = Vector2(1.32812, 1.34375)
 texture = ExtResource("19_76ecl")
 
 [node name="Çicek1" type="Sprite2D" parent="."]
-z_index = -1
 position = Vector2(403, 247)
 texture = ExtResource("15_efubw")
 
 [node name="Çicek2" type="Sprite2D" parent="."]
-z_index = -1
 position = Vector2(2973, 1008)
 texture = ExtResource("16_in46o")
 
 [node name="Çicek3" type="Sprite2D" parent="."]
-z_index = -1
-position = Vector2(4187, 3000)
+position = Vector2(4187, 2970)
 texture = ExtResource("17_tp5lk")
 
 [node name="Çicek4" type="Sprite2D" parent="."]
-z_index = -1
 position = Vector2(2467, 1827)
 texture = ExtResource("18_e13tw")
 
 [node name="Çicek5" type="Sprite2D" parent="."]
-z_index = -1
 position = Vector2(1187, 1663.75)
 texture = ExtResource("19_mlftw")
 
 [connection signal="area_entered" from="Yenküp/Area2d" to="Yenküp" method="_on_area_2d_area_entered"]
-[connection signal="area_entered" from="GizliYerküp/Area2D" to="GizliYerküp" method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="GizliYerküp/Alan" to="GizliYerküp" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Pide" to="Pide" method="_on_body_entered"]
-[connection signal="body_entered" from="Pide2" to="Pide2" method="_on_body_entered"]
-[connection signal="body_entered" from="Pide3" to="Pide3" method="_on_body_entered"]
+[connection signal="body_entered" from="Ekmek" to="Ekmek" method="_on_body_entered"]
+[connection signal="body_entered" from="Lahmacun" to="Lahmacun" method="_on_body_entered"]
 [connection signal="body_entered" from="Simit" to="Simit" method="_on_body_entered"]
 [connection signal="body_entered" from="Pogaca" to="Pogaca" method="_on_body_entered"]

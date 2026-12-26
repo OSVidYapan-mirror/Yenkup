@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx0h11mywgks4"
-path="res://.godot/imported/Bulutbas.png-518c937dfd2af32c4a8e6db8738c1762.ctex"
+uid="uid://cuuaxagebbl78"
+path="res://.godot/imported/Menübas.png-a7ef2c5f62d07da0ee1bb36af8e17349.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Düğme/Bulutbas.png"
-dest_files=["res://.godot/imported/Bulutbas.png-518c937dfd2af32c4a8e6db8738c1762.ctex"]
+source_file="res://assets/Düğme/Menübas.png"
+dest_files=["res://.godot/imported/Menübas.png-a7ef2c5f62d07da0ee1bb36af8e17349.ctex"]
 
 [params]
 

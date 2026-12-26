@@ -3,14 +3,18 @@ var conf = ConfigFile.new()
 #Başlatım
 func _ready():
 	$YenküpLevha.text = str(ProjectSettings.get_setting("application/config/name")) + " " + str(ProjectSettings.get_setting("application/config/version"))
+	get_tree().paused = false
+	conf.set_value("Arayüz", "Ekran", 2)
+	conf.set_value("Arayüz","Ekran","en")
 	conf.load("user://Yenküp.conf")
 	TranslationServer.set_locale(conf.get_value("Arayüz","Çeviri"))
 	if conf.get_value("Arayüz","Müzik") == true:
-		$Ayarlar/AyarlarPencere/Müzik.texture_normal = load("res://assets/Düğme/Müzik.png")
-		$Ayarlar/AyarlarPencere/Müzik.texture_pressed = load("res://assets/Düğme/MüzikBas.png")
+		$Ayarlar/AyarlarPencere/Müzikaç.texture_normal = load("res://assets/Düğme/Müzik.png")
+		$Ayarlar/AyarlarPencere/Müzikaç.texture_pressed = load("res://assets/Düğme/MüzikBas.png")
 	else: 
 		$Ayarlar/AyarlarPencere/Müzikaç.texture_normal = load("res://assets/Düğme/Müzikyok.png")
 		$Ayarlar/AyarlarPencere/Müzikaç.texture_pressed = load("res://assets/Düğme/MüzikyokBas.png")
+	DisplayServer.window_set_mode(conf.get_value("Arayüz", "Ekran"))
 #Oyna
 func _on_oyna_düğme_released():
 	$Oyna/OyunModu.show()
@@ -29,7 +33,7 @@ func _on_öğretici_düğme_released():
 	$Öğretici/ÖğreticiPencere.show()
 	if conf.get_value("Arayüz","Çeviri") == "en":
 		$Öğretici/ÖğreticiPencere/EN.show()
-		$Öğretici/ÖğreticiPencere/EN.play()
+		$Öğretici/ÖğreticiPencere/EN.autoplay()
 	else:
 		$Öğretici/ÖğreticiPencere/TR.show()
 		$Öğretici/ÖğreticiPencere/TR.play()
@@ -74,6 +78,13 @@ func _on_tr_released() -> void:
 	conf.set_value("Arayüz","Çeviri","tr")
 func _on_en_released() -> void:
 	conf.set_value("Arayüz","Çeviri","en")
+func _on_tam_ekran_released() -> void:
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		conf.set_value("Arayüz", "Ekran", 1)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+		conf.set_value("Arayüz", "Ekran", 0)
 #Atıf
 func _on_atıf_düğme_released():
 	$Atıflar/AtıfPencere.show()
