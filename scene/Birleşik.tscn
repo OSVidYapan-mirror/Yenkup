@@ -49,7 +49,7 @@ ambient_light_source = 1
 size = Vector3(1, 0.038101196, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ei808"]
-albedo_color = Color(0, 0.45882353, 0, 1)
+albedo_color = Color(2.6471912e-07, 0.3384187, 2.8878452e-07, 1)
 albedo_texture = ExtResource("1_2w4jd")
 
 [sub_resource type="BoxMesh" id="BoxMesh_ttvqf"]

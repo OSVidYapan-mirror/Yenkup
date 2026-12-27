@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=3 uid="uid://bqamiv708ugx7"]
+[gd_scene load_steps=64 format=3 uid="uid://bqamiv708ugx7"]
 
 [ext_resource type="Script" uid="uid://b5rc8anqb03yj" path="res://src/lobi.gd" id="1_ajweq"]
 [ext_resource type="Texture2D" uid="uid://b6ue3mllrsgfc" path="res://assets/Yenküp.png" id="2_fiu4t"]
@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" uid="uid://bds8dbwq5cfgk" path="res://assets/Hikaye/Yenküphikayesi/8.png" id="47_y5d64"]
 [ext_resource type="Texture2D" uid="uid://c8d7ig5jmtbqd" path="res://assets/Düğme/TRBas.png" id="48_6muml"]
 [ext_resource type="Texture2D" uid="uid://u157ciw6u6v5" path="res://assets/Hikaye/Yenküphikayesi/7.png" id="48_qklrg"]
+[ext_resource type="Texture2D" uid="uid://5gt2fnddh4ov" path="res://assets/Düğme/KarBas.png" id="49_42mtm"]
 [ext_resource type="Texture2D" uid="uid://bsg7pf83e523f" path="res://assets/Hikaye/Yenküphikayesi/6.png" id="49_y6uho"]
 [ext_resource type="Texture2D" uid="uid://dac3q0b2nni1e" path="res://assets/Hikaye/Yenküphikayesi/5.png" id="50_5xmjw"]
 [ext_resource type="Texture2D" uid="uid://b5n5xu2dkplgq" path="res://assets/Düğme/UKBas.png" id="50_42mtm"]
@@ -599,7 +600,7 @@ texture_pressed = ExtResource("44_c0vbl")
 [node name="Bulutlu" type="TouchScreenButton" parent="Ayarlar/AyarlarPencere"]
 position = Vector2(723.9999, 101.99997)
 texture_normal = ExtResource("46_rjwph")
-texture_pressed = ExtResource("46_rjwph")
+texture_pressed = ExtResource("49_42mtm")
 
 [node name="TR" type="TouchScreenButton" parent="Ayarlar/AyarlarPencere"]
 position = Vector2(424, 340)
