@@ -650,6 +650,14 @@ offset_bottom = 438.0
 theme_override_font_sizes/font_size = 50
 text = "Dil:"
 
+[node name="Tam Ekran" type="Label" parent="Ayarlar/AyarlarPencere"]
+offset_left = 19.0
+offset_top = 480.0
+offset_right = 348.0
+offset_bottom = 544.0
+theme_override_font_sizes/font_size = 50
+text = "Tam Ekran:"
+
 [node name="Uyarı!" type="Label" parent="Ayarlar/AyarlarPencere"]
 offset_left = 19.0
 offset_top = 567.0

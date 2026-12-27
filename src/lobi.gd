@@ -81,10 +81,10 @@ func _on_en_released() -> void:
 func _on_tam_ekran_released() -> void:
 	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		conf.set_value("Arayüz", "Ekran", 1)
+		conf.set_value("Arayüz", "Ekran", 3)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
-		conf.set_value("Arayüz", "Ekran", 0)
+		conf.set_value("Arayüz", "Ekran", 2)
 #Atıf
 func _on_atıf_düğme_released():
 	$Atıflar/AtıfPencere.show()
