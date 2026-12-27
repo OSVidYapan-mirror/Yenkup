@@ -1,5 +1,5 @@
-#						![image](simge.png)
-#						Yenküp
+#![image](simge.png)
+#Yenküp
 
 ## BENIOKU-TR
 
@@ -27,7 +27,7 @@ Android Platorm ve Build tools (Android için)
 
 ### APK İmzalaması
 
-Bozuk olduğu için, lütfen varsayılan imzalama işlemini kullanma. APK'yi imzalamak için şu komutu girmelisin. (Ad:OSVidYapan Şifre:111111)
+Bozuk olduğu için, lütfen varsayılan imzalama işlemini kullanma. APK'yi imzalamak için şu komutu girmelisin. (Şifre:111111)
 
 ./apksigner sign -ks Yenküp.jks Yenküp.apk
 
@@ -59,11 +59,10 @@ Android Platorm ve Build tools (For Android)
 
 ### APK Signing
 
-Because its broken, please do not use the built in signing system. This command will sign the apk manually.(Name: OSVidYapan Password: 111111)
+Because its broken, please do not use the built in signing system. This command will sign the apk manually.(Password: 111111)
 
 ./apksigner sign -ks Yenküp.jks Yenküp.apk
 
 ### License
 
 See the LICENSE folder. TLDR this project is dual licensed under Unlicense and CC0 with additional permissions granted. These licenses do not apply to third party stuff.
-
